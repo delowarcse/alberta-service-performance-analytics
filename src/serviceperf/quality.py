@@ -16,6 +16,7 @@ import warnings
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 
 from serviceperf.config import ColumnCheck, ConfigError, ProjectConfig, SourceConfig
@@ -172,6 +173,25 @@ def _validate_source(con, src: SourceConfig, as_of: dt.date, rows: int) -> list[
     return results
 
 
+def _row_rules(con, src: SourceConfig, rows: int) -> list[CheckResult]:
+    results = []
+    for rule in src.rules:
+        try:
+            n = con.execute(
+                f"SELECT count(*) FROM (SELECT ({rule.sql}) AS ok FROM src_{src.name}) "
+                "WHERE NOT COALESCE(ok, TRUE)"
+            ).fetchall()[0][0]
+        except duckdb.Error as exc:
+            raise ConfigError(
+                f"Source '{src.name}': rule '{rule.name}' failed to run: {exc}"
+            ) from exc
+        desc = rule.description or rule.sql
+        results.append(
+            CheckResult(src.name, "(row rule)", rule.name, desc, rows, int(n), rule.tolerance)
+        )
+    return results
+
+
 def _completeness(con, src: SourceConfig) -> list[dict]:
     cols = list(columns_of(con, f"src_{src.name}"))
     exprs = ", ".join(f"count({q(c)})" for c in cols)
@@ -223,7 +243,7 @@ def run_checks(con, cfg: ProjectConfig) -> dict:
     for src in cfg.sources:
         load = loads[src.name]
         rows = load["rows_loaded"]
-        checks = _validate_source(con, src, as_of, rows)
+        checks = _validate_source(con, src, as_of, rows) + _row_rules(con, src, rows)
         for col, n_bad in load["type_failures"].items():
             checks.append(
                 CheckResult(

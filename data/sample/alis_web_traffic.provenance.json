@@ -1,0 +1,22 @@
+{
+  "key": "alis_web_traffic",
+  "title": "alis.alberta.ca - Web Traffic Statistics",
+  "publisher": "Government of Alberta, Assisted Living and Social Services",
+  "page_url": "https://open.alberta.ca/opendata/alis-alberta-ca-web-traffic",
+  "licence": "Open Government Licence - Alberta",
+  "licence_url": "https://open.alberta.ca/licence",
+  "attribution": "Contains information licensed under the Open Government Licence - Alberta.",
+  "description": "Quarterly page views and web sessions for alis.alberta.ca, the province's career, learning and employment information website, by visitor location.",
+  "socrata_domain": null,
+  "socrata_id": null,
+  "date_column": null,
+  "ckan_package": "alis-alberta-ca-web-traffic",
+  "columns_requested": "all",
+  "date_window": null,
+  "source_url": "https://open.alberta.ca/dataset/8817a7ca-73fa-404c-8745-f7d2157a48a4/resource/1d09b9f6-e96f-40ac-801a-e323b4e57701/download/alis-web-traffic-statistics-open-data-2026-27-q2.xlsx",
+  "downloaded_utc": "2026-12-22T19:25:19+00:00",
+  "rows": 46,
+  "raw_file": "raw.xlsx",
+  "raw_sha256": "424cfc44895a54aa224996f42dbd1cead8420d187c31bc09badfeba9c1c1b52f",
+  "tidy_file": "alis_web_traffic.parquet"
+}

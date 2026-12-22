@@ -1,0 +1,361 @@
+# KPI dictionary for the Alberta demo.
+#
+# Every KPI is defined once here. The same definition computes the numbers
+# (perf kpis), builds the dashboard and writes docs/kpis.md, so the three
+# cannot disagree. Expressions are SQL aggregates over the measures,
+# dimensions and date attributes of the named fact (see configs/demo.yaml).
+#
+# Targets are illustrative: the publishers of these datasets set no targets
+# for them here, so each is a plausible service standard chosen to show how
+# status is reported, not an official commitment. Owners are roles in an
+# illustrative accountability model, not real people.
+
+kpis:
+  # ------------------------------------------------------------------------
+  # 311 service requests (City of Calgary open data)
+  # ------------------------------------------------------------------------
+  - id: requests_311
+    name: 311 service requests
+    group: 311 service requests
+    fact: requests_311
+    expression: sum(requests)
+    unit: count
+    direction: neutral
+    frequency: month
+    dimensions: [channel, agency, service, community]
+    logic_model: output
+    definition: Service requests made to Calgary 311 in the period, by any channel, including duplicates.
+    formula: count of service requests by requested date
+    plain_language: How many times residents asked the City to fix, check or explain something through 311.
+    data_source: City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)
+    owner: 311 service owner
+    reporting: Monthly; quarterly in the performance report
+
+  - id: requests_closed_30d
+    name: 311 requests closed within 30 days
+    group: 311 service requests
+    fact: requests_311
+    numerator: {expression: sum(closed_within_30_days)}
+    denominator: {expression: sum(requests)}
+    where: duplicates = 0
+    unit: percent
+    direction: higher_is_better
+    frequency: month
+    target: 0.90
+    target_tolerance: 0.02
+    target_note: Illustrative service standard, not an official City target.
+    maturity_days: 30
+    dimensions: [agency, service, channel]
+    logic_model: outcome
+    definition: Share of non-duplicate requests opened in the period that were closed within 30 days of being opened. Requests still open count as not closed.
+    formula: requests closed within 30 days / requests opened (duplicates excluded)
+    plain_language: Of the problems residents reported, how many the City resolved within a month.
+    data_source: City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)
+    owner: 311 service owner
+    reporting: Monthly, once a month has had 30 days to close
+
+  - id: median_days_to_close
+    name: Median days to close a 311 request
+    group: 311 service requests
+    fact: requests_311
+    expression: median(days_to_close)
+    where: duplicates = 0 AND days_to_close IS NOT NULL
+    unit: days
+    direction: lower_is_better
+    frequency: month
+    target: 3
+    target_tolerance: 0.5
+    target_note: Illustrative service standard, not an official City target.
+    maturity_days: 60
+    dimensions: [agency, service]
+    logic_model: outcome
+    definition: Median number of days from request to closure, for non-duplicate requests opened in the period that have closed.
+    formula: median(closed date - requested date), closed requests only
+    plain_language: How long a typical request takes to be resolved; half take less time and half take more.
+    data_source: City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)
+    owner: 311 service owner
+    reporting: Monthly, once a month has had 60 days, so slow cases are counted
+
+  - id: app_share
+    name: Share of 311 requests made in the app
+    group: 311 service requests
+    fact: requests_311
+    numerator: {expression: sum(app_requests)}
+    denominator: {expression: sum(requests)}
+    unit: percent
+    direction: higher_is_better
+    frequency: month
+    target: 0.25
+    target_tolerance: 0.02
+    target_note: Illustrative digital channel goal, not an official City target.
+    dimensions: [agency, service]
+    logic_model: outcome
+    definition: Share of all 311 requests in the period whose source is the 311 mobile app.
+    formula: requests with source App / all requests
+    plain_language: How many residents chose the self-service app over calling or other channels.
+    data_source: City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)
+    owner: Digital channel lead
+    reporting: Monthly
+
+  # ------------------------------------------------------------------------
+  # 311 contact centre (City of Calgary open data)
+  # ------------------------------------------------------------------------
+  - id: calls_offered
+    name: Calls offered to 311
+    group: 311 contact centre
+    fact: calls_311
+    expression: sum(offered)
+    where: direction = 'inbound'
+    unit: count
+    direction: neutral
+    frequency: month
+    dimensions: [queue]
+    logic_model: output
+    definition: Inbound calls that reached the 311 line or the City general line (403-268-CITY) in the period. Outbound callbacks are excluded.
+    formula: sum of calls offered, inbound queues
+    plain_language: How many people phoned the City for help.
+    data_source: City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)
+    owner: Contact centre manager
+    reporting: Monthly; daily for staffing
+
+  - id: answer_rate
+    name: Share of calls answered
+    group: 311 contact centre
+    fact: calls_311
+    numerator: {expression: sum(answered)}
+    denominator: {expression: sum(offered)}
+    where: direction = 'inbound'
+    unit: percent
+    direction: higher_is_better
+    frequency: month
+    target: 0.90
+    target_tolerance: 0.02
+    target_note: Illustrative service standard, not an official City target.
+    dimensions: [queue]
+    logic_model: outcome
+    definition: Inbound calls answered by an agent as a share of inbound calls offered.
+    formula: calls answered / calls offered, inbound queues
+    plain_language: Of the people who phoned, how many got through to a person.
+    data_source: City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)
+    owner: Contact centre manager
+    reporting: Monthly; daily for staffing
+
+  - id: abandon_rate
+    name: Share of calls abandoned
+    group: 311 contact centre
+    fact: calls_311
+    numerator: {expression: sum(abandoned)}
+    denominator: {expression: sum(offered)}
+    where: direction = 'inbound'
+    unit: percent
+    direction: lower_is_better
+    frequency: month
+    target: 0.05
+    target_tolerance: 0.01
+    target_note: Illustrative service standard, not an official City target.
+    dimensions: [queue]
+    logic_model: outcome
+    definition: Inbound calls where the caller hung up while waiting, as a share of inbound calls offered.
+    formula: calls abandoned / calls offered, inbound queues
+    plain_language: How many callers gave up before anyone answered.
+    data_source: City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)
+    owner: Contact centre manager
+    reporting: Monthly; daily for staffing
+
+  - id: average_speed_of_answer
+    name: Average speed of answer
+    group: 311 contact centre
+    fact: calls_311
+    numerator: {expression: sum(answer_wait_seconds)}
+    denominator: {expression: sum(answered)}
+    where: direction = 'inbound'
+    unit: seconds
+    direction: lower_is_better
+    frequency: month
+    target: 60
+    target_tolerance: 10
+    target_note: Illustrative service standard, not an official City target.
+    dimensions: [queue]
+    logic_model: outcome
+    definition: Average time an answered inbound caller waited before an agent picked up.
+    formula: total answer delay / calls answered, inbound queues
+    plain_language: How long a caller who got through typically waited.
+    data_source: City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)
+    owner: Contact centre manager
+    reporting: Monthly; daily for staffing
+
+  # ------------------------------------------------------------------------
+  # alis.alberta.ca (Government of Alberta open data)
+  # ------------------------------------------------------------------------
+  - id: alis_sessions
+    name: alis.alberta.ca sessions
+    group: alis.alberta.ca website
+    fact: alis_traffic
+    expression: sum(sessions)
+    unit: count
+    direction: neutral
+    frequency: fiscal_quarter
+    logic_model: output
+    definition: Web sessions on alis.alberta.ca, the Government of Alberta career, learning and employment site, in the fiscal quarter.
+    formula: sum of sessions
+    plain_language: How many visits the province's career information site received.
+    data_source: Government of Alberta, alis.alberta.ca Web Traffic (open.alberta.ca)
+    owner: Digital channel lead
+    reporting: Quarterly, as published
+
+  - id: alis_alberta_share
+    name: Share of alis.alberta.ca sessions from Alberta
+    group: alis.alberta.ca website
+    fact: alis_traffic
+    numerator: {expression: sum(alberta_sessions)}
+    denominator: {expression: sum(sessions)}
+    unit: percent
+    direction: neutral
+    frequency: fiscal_quarter
+    logic_model: outcome
+    definition: Sessions located in Calgary, Edmonton or the rest of Alberta, as a share of all sessions.
+    formula: (Calgary + Edmonton + rest of Alberta sessions) / sessions
+    plain_language: How much of the site's traffic comes from the Albertans it is built for.
+    data_source: Government of Alberta, alis.alberta.ca Web Traffic (open.alberta.ca)
+    owner: Digital channel lead
+    reporting: Quarterly, as published
+
+  - id: alis_pages_per_session
+    name: Pages viewed per alis.alberta.ca session
+    group: alis.alberta.ca website
+    fact: alis_traffic
+    numerator: {expression: sum(pageviews)}
+    denominator: {expression: sum(sessions)}
+    unit: ratio
+    direction: neutral
+    frequency: fiscal_quarter
+    logic_model: output
+    definition: Page views divided by sessions.
+    formula: page views / sessions
+    plain_language: How many pages a typical visitor looks at.
+    data_source: Government of Alberta, alis.alberta.ca Web Traffic (open.alberta.ca)
+    owner: Digital channel lead
+    reporting: Quarterly, as published
+
+  # ------------------------------------------------------------------------
+  # ePermit renewal (fictional service, synthetic data)
+  # ------------------------------------------------------------------------
+  - id: epermit_sessions
+    name: ePermit sessions
+    group: ePermit renewal (synthetic)
+    fact: epermit_sessions
+    expression: count(*)
+    unit: count
+    direction: neutral
+    frequency: month
+    dimensions: [device, traffic_source]
+    logic_model: output
+    definition: Visits to the online renewal service.
+    formula: count of sessions
+    plain_language: How many visits the online service received.
+    data_source: Synthetic event log (perf synth), fictional service
+    owner: Product owner, ePermit
+    reporting: Monthly; daily after a release
+
+  - id: epermit_completion_rate
+    name: ePermit completion rate
+    group: ePermit renewal (synthetic)
+    fact: epermit_sessions
+    numerator: {expression: sum(completed)}
+    denominator: {expression: sum(started)}
+    unit: percent
+    direction: higher_is_better
+    frequency: month
+    target: 0.65
+    target_tolerance: 0.02
+    target_note: Illustrative target for a fictional service.
+    dimensions: [device, traffic_source, user_type, version]
+    logic_model: outcome
+    definition: Sessions that submitted the renewal form, as a share of sessions that started it.
+    formula: forms submitted / forms started
+    plain_language: Of the people who began the online form, how many finished it.
+    data_source: Synthetic event log (perf synth), fictional service
+    owner: Product owner, ePermit
+    reporting: Monthly; daily after a release
+
+  - id: epermit_errors_per_start
+    name: ePermit form errors per start
+    group: ePermit renewal (synthetic)
+    fact: epermit_sessions
+    numerator: {expression: sum(errors)}
+    denominator: {expression: sum(started)}
+    unit: ratio
+    direction: lower_is_better
+    frequency: month
+    target: 0.30
+    target_tolerance: 0.03
+    target_note: Illustrative target for a fictional service.
+    dimensions: [device, version]
+    logic_model: activity
+    definition: Validation errors shown to users, per form started.
+    formula: errors shown / forms started
+    plain_language: How often the form stopped people with an error message.
+    data_source: Synthetic event log (perf synth), fictional service
+    owner: Product owner, ePermit
+    reporting: Monthly; daily after a release
+
+  - id: epermit_minutes_to_complete
+    name: Median minutes to complete an ePermit renewal
+    group: ePermit renewal (synthetic)
+    fact: epermit_sessions
+    expression: median(duration_seconds) / 60
+    where: completed = 1
+    unit: minutes
+    direction: lower_is_better
+    frequency: month
+    target: 5
+    target_tolerance: 0.5
+    target_note: Illustrative target for a fictional service.
+    dimensions: [device]
+    logic_model: outcome
+    definition: Median session length, in minutes, of sessions that submitted the form.
+    formula: median(session duration) for completed sessions / 60
+    plain_language: How much of a person's time a typical renewal takes.
+    data_source: Synthetic event log (perf synth), fictional service
+    owner: Product owner, ePermit
+    reporting: Monthly
+
+  - id: epermit_satisfaction
+    name: ePermit satisfaction score
+    group: ePermit renewal (synthetic)
+    fact: epermit_survey
+    expression: avg(satisfaction)
+    unit: score
+    direction: higher_is_better
+    frequency: month
+    target: 4.0
+    target_tolerance: 0.1
+    target_note: Illustrative target for a fictional service.
+    dimensions: [version]
+    logic_model: outcome
+    definition: Mean rating, from 1 (very dissatisfied) to 5 (very satisfied), on the exit survey.
+    formula: mean of satisfaction ratings
+    plain_language: How satisfied the people who answered the exit survey were, out of 5.
+    data_source: Synthetic exit survey (perf synth), fictional service
+    owner: Product owner, ePermit
+    reporting: Monthly
+
+  - id: epermit_cost_per_completion
+    name: ePermit cost per completed renewal
+    group: ePermit renewal (synthetic)
+    fact: epermit_costs
+    numerator: {expression: sum(operating_cost)}
+    denominator: {expression: sum(completed), fact: epermit_sessions}
+    unit: currency
+    direction: lower_is_better
+    frequency: month
+    target: 8.00
+    target_tolerance: 0.50
+    target_note: Illustrative target for a fictional service.
+    logic_model: input
+    definition: Monthly operating cost of the service divided by renewals completed online in the month.
+    formula: operating cost / forms submitted
+    plain_language: What each finished online renewal costs to deliver.
+    data_source: Synthetic cost and event data (perf synth), fictional service
+    owner: Finance business partner
+    reporting: Monthly

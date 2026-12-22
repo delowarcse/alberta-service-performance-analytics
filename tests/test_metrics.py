@@ -122,6 +122,7 @@ def test_analyse_short_flat_and_gappy_series():
     flat = metrics.analyse(_series(100 + rng.normal(0, 1, 10)), "month")
     assert flat["trend"]["direction"] == "flat"
     assert not flat["seasonality"]["estimated"]  # 10 months is too short for STL
+    assert flat["anomaly_method"] == "none" and flat["anomalies"] == []
     gappy = _series(np.arange(20.0))
     gappy.loc[2:6, "reportable"] = False
     assert metrics.analyse(gappy, "month")["trend"]["reason"] == "too many periods without a value"
@@ -211,3 +212,32 @@ def test_compute_all_and_write(con_cfg, tmp_path):
 
 def test_narrative_without_data():
     assert "no complete period" in metrics.narrative(_kpi(), None, {}, "month")
+
+
+def test_yearly_series_compare_with_neighbours():
+    years = pd.date_range("2010-01-01", periods=12, freq="YS")
+    y = np.linspace(100, 210, 12)
+    y[6] = 400  # one year far out of line
+    df = pd.DataFrame(
+        {
+            "period_start": years,
+            "period_label": [str(x.year) for x in years],
+            "value": y,
+            "numerator": np.nan,
+            "denominator": np.nan,
+            "reportable": True,
+        }
+    )
+    a = metrics.analyse(df, "year")
+    assert a["anomaly_method"] == "neighbours"
+    assert [x["period_label"] for x in a["anomalies"]] == ["2016"]
+
+
+def test_season_positions_name_their_months():
+    assert metrics.season_position(pd.Timestamp("2026-01-01"), "fiscal_quarter", 4) == (
+        "Q4 (January to March)"
+    )
+    assert metrics.season_position(pd.Timestamp("2026-04-01"), "quarter", 4) == (
+        "Q2 (April to June)"
+    )
+    assert metrics.season_position(pd.Timestamp("2026-04-06"), "day", 4) == "Monday"

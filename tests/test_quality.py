@@ -40,7 +40,7 @@ def test_write_and_load(report, tmp_path):
     assert quality.load_report(tmp_path / "none") is None
 
 
-def _run(tmp_path, csv_text, checks, types=None, freshness=None, as_of="2025-01-10"):
+def _run(tmp_path, csv_text, checks, types=None, freshness=None, as_of="2025-01-10", rules=()):
     path = tmp_path / "t.csv"
     path.write_text(csv_text, encoding="utf-8")
     raw = {
@@ -54,6 +54,7 @@ def _run(tmp_path, csv_text, checks, types=None, freshness=None, as_of="2025-01-
                 "path": str(path),
                 "types": types or {},
                 "checks": checks,
+                "rules": list(rules),
                 **({"freshness": freshness} if freshness else {}),
             }
         ],
@@ -129,3 +130,20 @@ def test_date_bound(tmp_path):
         tmp_path, CSV, checks={"opened": {"min": dt.date(2025, 1, 2)}}, types={"opened": "date"}
     )
     assert rep["checks"][0]["failures"] == 1
+
+
+def test_row_rules(tmp_path):
+    rules = [
+        {"name": "closed after opened", "sql": "closed >= opened", "tolerance": 0.3},
+        {"name": "positive", "sql": "n > 0", "description": "n is positive"},
+        {"name": "unique id", "sql": "count(*) OVER (PARTITION BY id) = 1"},
+    ]
+    types = {"opened": "date", "closed": "date", "n": "int"}
+    rep = _run(tmp_path, CSV, checks={}, types=types, rules=rules)
+    got = {c["rule"]: (c["failures"], c["status"], c["description"]) for c in rep["checks"]}
+    # Row 3 has no closed date, so it is not counted against the rule.
+    assert got["closed after opened"] == (1, "warn", "closed >= opened")
+    assert got["positive"][:2] == (1, "fail") and got["positive"][2] == "n is positive"
+    assert got["unique id"][0] == 2
+    with pytest.raises(ConfigError, match="rule 'bad' failed to run"):
+        _run(tmp_path, CSV, checks={}, rules=[{"name": "bad", "sql": "nope > 1"}])

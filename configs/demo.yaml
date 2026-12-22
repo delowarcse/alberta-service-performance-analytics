@@ -1,0 +1,232 @@
+# Demo project: runs on the bundled sample with no downloads and no keys.
+#
+#   perf synth        # writes the synthetic ePermit service to data/synthetic/
+#   perf run --config configs/demo.yaml
+#
+# Real data: a 5% random sample of Calgary 311 service requests (each row
+# weighted by 20, so counts estimate the real totals), plus the full Calgary
+# 311 call-centre and alis.alberta.ca traffic files, all downloaded on
+# December 22, 2026. Synthetic data: the fictional ePermit renewal service.
+# configs/full.yaml is the same project on the full download.
+
+project: Alberta public service performance (demo)
+description: >-
+  Four public services measured with one KPI dictionary: Calgary 311 service
+  requests and contact centre, the Government of Alberta's alis.alberta.ca
+  career site, and a fictional online permit renewal with a known release.
+output_dir: ../outputs/demo
+kpi_file: kpis.yaml
+# Freshness is judged against the day the bundled data was downloaded, so the
+# demo gives the same answer whenever it is run.
+as_of: 2026-12-22
+fiscal_year_start_month: 4
+
+sources:
+  - name: requests_311
+    path: ../data/sample/calgary_311_requests.parquet
+    description: Calgary 311 service requests, January 2023 to November 2026 (5% random sample)
+    checks:
+      service_request_id: {nullable: false, unique: true}
+      requested_date: {nullable: false, not_in_future: true}
+      closed_date: {not_before: requested_date, not_in_future: true}
+      status_description:
+        isin: [Closed, Open, Duplicate (Closed), Duplicate (Open)]
+      source: {nullable: false, isin: [App, Other, Phone, Web]}
+      service_name: {nullable: false}
+      agency_responsible: {nullable: false}
+      # About 7% of requests have no community; accepted, so it warns.
+      comm_name: {nullable: false, tolerance: 0.10}
+      sample_weight: {nullable: false, min: 1}
+    rules:
+      - name: open requests have no close date
+        sql: NOT (status_description = 'Open' AND closed_date IS NOT NULL)
+        description: A request marked Open has no closed date
+        tolerance: 0.005
+    freshness: {date_column: requested_date, max_age_days: 45}
+
+  - name: calls_311
+    path: ../data/sample/calgary_311_calls.parquet
+    description: Calgary 311 contact centre daily statistics by queue
+    checks:
+      call_date: {nullable: false, not_in_future: true}
+      queue_code: {nullable: false}
+      direction: {isin: [inbound, outbound]}
+      calls_offered: {nullable: false, min: 0}
+      calls_answered: {nullable: false, min: 0}
+      calls_abandoned: {nullable: false, min: 0}
+      answer_delay_total_seconds: {min: 0}
+    rules:
+      - name: one row per queue and day
+        sql: count(*) OVER (PARTITION BY call_date, queue_code) = 1
+      - name: answered and abandoned within offered
+        sql: calls_answered + calls_abandoned <= calls_offered
+        description: Answered plus abandoned calls do not exceed calls offered
+        tolerance: 0.01
+    freshness: {date_column: call_date, max_age_days: 7}
+
+  - name: alis_traffic
+    path: ../data/sample/alis_web_traffic.parquet
+    description: alis.alberta.ca web traffic by fiscal quarter
+    checks:
+      quarter_start: {nullable: false, unique: true}
+      fiscal_quarter: {isin: [Q1, Q2, Q3, Q4]}
+      sessions: {nullable: false, min: 0}
+      pageviews: {nullable: false, min: 0}
+    rules:
+      - name: locations add up to sessions
+        sql: >-
+          sessions_calgary + sessions_edmonton + sessions_rest_of_alberta
+          + sessions_other_provinces + sessions_international = sessions
+    # Published once a quarter, some weeks after it ends.
+    freshness: {date_column: quarter_start, max_age_days: 200}
+
+  - name: epermit_sessions
+    path: ../data/synthetic/epermit/sessions.csv
+    description: Sessions on the fictional ePermit renewal service (synthetic)
+    types:
+      session_date: date
+      form_started: bool
+      form_completed: bool
+      error_count: int
+      page_views: int
+      duration_seconds: float
+    checks:
+      session_id: {nullable: false, unique: true, regex: '^S\d{7}$'}
+      session_date: {nullable: false}
+      device: {isin: [mobile, desktop, tablet]}
+      version: {isin: [old, new]}
+      experiment_arm: {isin: [A, B]}
+      error_count: {min: 0}
+      duration_seconds: {min: 0}
+    rules:
+      - name: completions follow starts
+        sql: NOT (form_completed AND NOT form_started)
+        description: A session can only complete a form it started
+
+  - name: epermit_survey
+    path: ../data/synthetic/epermit/survey.csv
+    description: Exit survey responses for the ePermit service (synthetic)
+    types: {response_date: date, satisfaction: int}
+    checks:
+      session_id: {nullable: false, unique: true}
+      satisfaction: {nullable: false, min: 1, max: 5}
+
+  - name: epermit_costs
+    path: ../data/synthetic/epermit/costs.csv
+    description: Monthly operating cost of the ePermit service (synthetic)
+    types: {month: date, operating_cost: float}
+    checks:
+      month: {nullable: false, unique: true}
+      operating_cost: {nullable: false, min: 0}
+
+facts:
+  - name: requests_311
+    source: requests_311
+    description: One row per 311 service request
+    grain: service request
+    date: requested_date
+    dimensions:
+      channel: source
+      agency: agency_responsible
+      service: service_name
+      community: comm_name
+    measures:
+      requests: sample_weight
+      duplicates: "sample_weight * CASE WHEN status_description LIKE 'Duplicate%' THEN 1 ELSE 0 END"
+      closed_within_30_days: >-
+        sample_weight * CASE WHEN closed_date IS NOT NULL
+        AND date_diff('day', requested_date, closed_date) <= 30 THEN 1 ELSE 0 END
+      days_to_close: date_diff('day', requested_date, closed_date)
+      app_requests: "sample_weight * CASE WHEN source = 'App' THEN 1 ELSE 0 END"
+
+  - name: calls_311
+    source: calls_311
+    description: One row per contact centre queue per day
+    grain: queue and day
+    date: call_date
+    dimensions:
+      queue: queue
+      direction: direction
+    measures:
+      offered: calls_offered
+      answered: calls_answered
+      abandoned: calls_abandoned
+      answer_wait_seconds: answer_delay_total_seconds
+
+  - name: alis_traffic
+    source: alis_traffic
+    description: One row per fiscal quarter of alis.alberta.ca traffic
+    grain: fiscal quarter
+    date: quarter_start
+    period: fiscal_quarter
+    measures:
+      sessions: sessions
+      pageviews: pageviews
+      alberta_sessions: sessions_calgary + sessions_edmonton + sessions_rest_of_alberta
+      international_sessions: sessions_international
+
+  - name: epermit_sessions
+    source: epermit_sessions
+    description: One row per session on the ePermit service
+    grain: session
+    date: session_date
+    dimensions:
+      device: device
+      traffic_source: channel
+      user_type: user_type
+      version: version
+      arm: experiment_arm
+    measures:
+      started: CAST(form_started AS INTEGER)
+      completed: CAST(form_completed AS INTEGER)
+      errors: error_count
+      duration_seconds: duration_seconds
+
+  - name: epermit_survey
+    source: epermit_survey
+    description: One row per exit survey response
+    grain: survey response
+    date: response_date
+    dimensions:
+      version: version
+    measures:
+      satisfaction: satisfaction
+
+  - name: epermit_costs
+    source: epermit_costs
+    description: One row per month of operating cost
+    grain: month
+    date: month
+    period: month
+    measures:
+      operating_cost: operating_cost
+
+impact:
+  - name: ePermit address lookup release
+    kpi: epermit_completion_rate
+    release_date: 2025-10-01
+    description: >-
+      A redesigned address lookup was tested on half of the traffic from
+      September 2 to 30, 2025 and released to everyone on October 1, 2025.
+    # The experiment exposed half the traffic, so the time series model
+    # leaves it out and compares before with after.
+    exclude_start: 2025-09-02
+    exclude_end: 2025-09-30
+    experiment:
+      arm_column: arm
+      control: A
+      treatment: B
+      start: 2025-09-02
+      end: 2025-09-30
+    # Known only because the data are synthetic: 6.0 percentage points.
+    true_effect: 0.06
+
+feedback:
+  source: epermit_survey
+  text_column: feedback_text
+  date_column: response_date
+  group_column: version
+  truth: ../data/synthetic/epermit/feedback_truth.csv
+
+export:
+  formats: [parquet, csv]

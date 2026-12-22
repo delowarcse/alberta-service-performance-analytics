@@ -156,9 +156,11 @@ def season_position(start: pd.Timestamp, freq: str, s: int) -> str:
         return f"week {d.isocalendar().week}"
     if freq == "month":
         return f"{d:%B}"
+    first = d.replace(day=1)
+    months = f"{first:%B} to {(first + pd.DateOffset(months=2)):%B}"
     if freq == "quarter":
-        return f"Q{d.quarter}"
-    return f"Q{_fiscal(d, s)[1]}"
+        return f"Q{d.quarter} ({months})"
+    return f"Q{_fiscal(d, s)[1]} ({months})"
 
 
 # --------------------------------------------------------------------------
@@ -261,8 +263,10 @@ def compute_series(
         den = df["denominator"].where(df["denominator"] != 0)
         df["value"] = df["numerator"] / den
 
-    df["period_end"] = [period_end(x, freq) for x in df["period_start"]]
-    df["period_label"] = [period_label(x, freq, s) for x in df["period_start"]]
+    # Dates and labels depend only on the period, so work them out once per
+    # period: a drill-down by 700 services repeats each period 700 times.
+    df["period_end"] = df["period_start"].map({x: period_end(x, freq) for x in spine})
+    df["period_label"] = df["period_start"].map({x: period_label(x, freq, s) for x in spine})
     df["complete"] = (df["period_start"] >= cov.start) & (df["period_end"] <= cov.end)
     df["mature"] = df["period_end"] + pd.Timedelta(days=kpi.maturity_days) <= cov.end
     df["reportable"] = df["complete"] & df["mature"] & df["value"].notna()
@@ -409,16 +413,26 @@ def analyse(series: pd.DataFrame, freq: str, fiscal_start_month: int = 4) -> dic
             "cycle": "week" if freq == "day" else "year",
         }
         z = _robust_z(resid * scale)
+    elif period:
+        # Under two full cycles a seasonal peak cannot be told from an unusual
+        # period, so nothing is flagged rather than flagging every summer.
+        out["anomaly_method"] = "none"
+        resid = np.full(len(y), np.nan)
+        z = np.full(len(y), np.nan)
+        flagged = []
+        out["seasonality"]["reason"] = f"needs at least {2 * period + 1} reportable periods"
     else:
-        # Too short for STL: compare each period with its neighbours instead.
+        # Yearly series have no season: compare each year with the median of
+        # up to two years either side, leaving the year itself out so that a
+        # smooth series does not collapse the yardstick to zero.
         out["anomaly_method"] = "neighbours"
-        smooth = pd.Series(y).rolling(5, center=True, min_periods=1).median().to_numpy()
-        resid = y - smooth
-        z = _robust_z(resid * scale)
-        flagged = [i for i in np.flatnonzero(np.abs(z) > ANOMALY_Z) if observed[i]]
-        out["seasonality"]["reason"] = (
-            f"needs at least {2 * period + 1} reportable periods" if period else "not applicable"
+        ref = np.array(
+            [np.median(np.r_[y[max(0, i - 2) : i], y[i + 1 : i + 3]]) for i in range(len(y))]
         )
+        resid = y - ref
+        z = _robust_z(resid * scale)
+        flagged = [int(i) for i in np.flatnonzero(np.abs(z) > ANOMALY_Z) if observed[i]]
+        out["seasonality"]["reason"] = "not applicable"
 
     adjusted = y - seasonal
     slope, _, lo, hi = stats.theilslopes(adjusted, x, alpha=0.95)

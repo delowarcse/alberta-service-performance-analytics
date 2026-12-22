@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import time
 import urllib.error
 import urllib.parse
@@ -157,16 +158,26 @@ def socrata_query_url(ds: OpenDataset, offset: int, start: str | None, end: str 
 
 
 def _download_socrata(
-    ds: OpenDataset, raw_dir: Path, start: str | None, end: str | None, log
-) -> Path:
+    ds: OpenDataset, raw_dir: Path, start: str | None, end: str | None, refresh: bool, log
+) -> tuple[Path, datetime]:
     pages_dir = raw_dir / "pages"
+    # Saved pages let an interrupted download resume, but only pages fetched
+    # with the same query; anything else, or a refresh, starts again.
+    query = {"url": socrata_query_url(ds, 0, start, end)}
+    stamp = pages_dir / "query.json"
+    if pages_dir.exists() and (
+        refresh or not stamp.exists() or json.loads(stamp.read_text("utf-8")) != query
+    ):
+        shutil.rmtree(pages_dir)
     pages_dir.mkdir(parents=True, exist_ok=True)
-    frames = []
+    stamp.write_text(json.dumps(query), "utf-8")
+    frames, fetched = [], []
     offset = 0
     while True:
         page = pages_dir / f"page_{offset // PAGE_SIZE:04d}.csv"
-        if not page.exists():  # saved pages let an interrupted download resume
+        if not page.exists():
             page.write_bytes(_get(socrata_query_url(ds, offset, start, end)))
+        fetched.append(page.stat().st_mtime)
         df = pd.read_csv(page, dtype=str, keep_default_na=False)
         frames.append(df)
         log(f"  {ds.key}: {offset + len(df):,} rows")
@@ -175,7 +186,8 @@ def _download_socrata(
         offset += PAGE_SIZE
     out = raw_dir / "raw.csv"
     pd.concat(frames, ignore_index=True).to_csv(out, index=False)
-    return out
+    # The download time is when the first page was fetched, not when it was tidied.
+    return out, datetime.fromtimestamp(min(fetched), timezone.utc)
 
 
 # --------------------------------------------------------------------------
@@ -211,6 +223,10 @@ def tidy_311_requests(raw: Path) -> pd.DataFrame:
         df[col] = pd.to_datetime(df[col].replace("", None), errors="coerce").dt.date
     for col in ("status_description", "source", "service_name", "agency_responsible", "comm_name"):
         df[col] = df[col].str.strip().replace("", None)
+    # Each row stands for one request. A random sample of rows sets this to
+    # 1 / sampling fraction, so totals computed from the sample estimate the
+    # real totals and the same KPI definitions work on both.
+    df["sample_weight"] = 1.0
     return df
 
 
@@ -326,8 +342,13 @@ def download(
     start: str | None = None,
     end: str | None = None,
     log=print,
+    refresh: bool = False,
 ) -> Path:
-    """Download one dataset, tidy it and write data_dir/<key>.parquet plus provenance."""
+    """Download one dataset, tidy it and write data_dir/<key>.parquet plus provenance.
+
+    An interrupted download of a large dataset resumes from its saved pages;
+    `refresh` discards them and fetches everything again.
+    """
     if key not in DATASETS:
         raise ValueError(f"Unknown dataset '{key}'. Choose from: {', '.join(DATASETS)}")
     ds = DATASETS[key]
@@ -335,12 +356,13 @@ def download(
     end = end or ds.defaults.get("end")
     raw_dir = Path(data_dir) / key
     raw_dir.mkdir(parents=True, exist_ok=True)
-    downloaded = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if ds.socrata_id:
-        raw = _download_socrata(ds, raw_dir, start, end, log)
+        raw, fetched = _download_socrata(ds, raw_dir, start, end, refresh, log)
         source_url = socrata_query_url(ds, 0, start, end).replace("$offset=0&", "")
     else:
+        fetched = datetime.now(timezone.utc)
         raw, source_url = _download_ckan_xlsx(ds, raw_dir, log)
+    downloaded = fetched.isoformat(timespec="seconds")
     tidy = TIDY[key](raw)
     out = Path(data_dir) / f"{key}.parquet"
     tidy.to_parquet(out, index=False)

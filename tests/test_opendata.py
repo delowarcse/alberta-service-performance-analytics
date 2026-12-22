@@ -57,6 +57,7 @@ def test_tidy_311_requests(tmp_path):
     assert str(df.loc[0, "requested_date"]) == "2026-01-05"
     assert pd.isna(df.loc[1, "closed_date"])
     assert df.loc[1, "service_name"] == "Graffiti" and pd.isna(df.loc[1, "comm_name"])
+    assert (df["sample_weight"] == 1.0).all()
 
 
 def test_tidy_311_calls(tmp_path):
@@ -138,3 +139,29 @@ def test_download_writes_provenance(tmp_path, monkeypatch):
     prov = opendata.load_provenance(out)
     assert prov["rows"] == 1 and prov["licence"] == opendata.CALGARY_LICENCE
     assert len(prov["raw_sha256"]) == 64 and prov["downloaded_utc"].endswith("+00:00")
+
+
+def test_socrata_pages_resume_only_for_the_same_query(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_get(url, **kw):
+        calls.append(url)
+        return (
+            b"service_request_id,requested_date,closed_date,status_description,source,"
+            b"service_name,agency_responsible,comm_name\n"
+            b"1,2026-01-05T00:00:00.000,,Open,App,Pothole,Roads,X\n"
+        )
+
+    monkeypatch.setattr(opendata, "_get", fake_get)
+    quiet = {"log": lambda m: None}
+    opendata.download("calgary_311_requests", tmp_path, **quiet)
+    first = opendata.load_provenance(tmp_path / "calgary_311_requests.parquet")
+    assert len(calls) == 1
+    opendata.download("calgary_311_requests", tmp_path, **quiet)
+    assert len(calls) == 1  # resumed from the saved page
+    again = opendata.load_provenance(tmp_path / "calgary_311_requests.parquet")
+    assert again["downloaded_utc"] == first["downloaded_utc"]
+    opendata.download("calgary_311_requests", tmp_path, start="2025-01-01", **quiet)
+    assert len(calls) == 2  # a different window starts again
+    opendata.download("calgary_311_requests", tmp_path, start="2025-01-01", refresh=True, **quiet)
+    assert len(calls) == 3

@@ -1,0 +1,112 @@
+# KPI dictionary template: five KPIs most public services report.
+#
+# Copy this file next to your project config (perf init does it for you),
+# then change the names, targets and owners. Each expression is SQL over the
+# measures and dimensions of a fact defined in the project config; the
+# matching facts are in the project template (project.yaml).
+#
+# Units: count, percent (store shares as 0 to 1), ratio, days, hours,
+# minutes, seconds, currency, score. Directions: higher_is_better,
+# lower_is_better, neutral. Frequencies: day, week, month, quarter, year,
+# fiscal_quarter, fiscal_year. Logic model stages: input, activity, output,
+# outcome.
+
+kpis:
+  - id: volume
+    name: Applications received
+    group: My service
+    fact: transactions
+    expression: sum(transactions)
+    unit: count
+    direction: neutral
+    frequency: month
+    dimensions: [channel, region]
+    logic_model: output
+    definition: Applications received in the period, by any channel.
+    formula: count of applications by received date
+    plain_language: How many people applied.
+    data_source: Case management system extract
+    owner: Service owner
+    reporting: Monthly
+
+  - id: completion_rate
+    name: Applications completed
+    group: My service
+    fact: transactions
+    numerator: {expression: sum(completed)}
+    denominator: {expression: sum(transactions)}
+    unit: percent
+    direction: higher_is_better
+    frequency: month
+    target: 0.85
+    target_tolerance: 0.02
+    target_note: Replace with your service standard.
+    maturity_days: 30
+    dimensions: [channel, region]
+    logic_model: outcome
+    definition: Share of applications received in the period that have been completed.
+    formula: completed applications / applications received
+    plain_language: Of the people who applied, how many got a decision.
+    data_source: Case management system extract
+    owner: Service owner
+    reporting: Monthly, once a month has had 30 days to complete
+
+  - id: median_wait_days
+    name: Median days to a decision
+    group: My service
+    fact: transactions
+    expression: median(days_to_complete)
+    where: days_to_complete IS NOT NULL
+    unit: days
+    direction: lower_is_better
+    frequency: month
+    target: 10
+    target_tolerance: 1
+    target_note: Replace with your service standard.
+    maturity_days: 60
+    dimensions: [channel, region]
+    logic_model: outcome
+    definition: Median days from receipt to decision, for completed applications received in the period.
+    formula: median(completed date - received date)
+    plain_language: How long a typical applicant waits for a decision.
+    data_source: Case management system extract
+    owner: Service owner
+    reporting: Monthly
+
+  - id: satisfaction
+    name: Client satisfaction
+    group: My service
+    fact: transactions
+    expression: avg(satisfaction)
+    where: satisfaction IS NOT NULL
+    unit: score
+    direction: higher_is_better
+    frequency: quarter
+    target: 4.0
+    target_tolerance: 0.1
+    target_note: Replace with your service standard.
+    dimensions: [channel]
+    logic_model: outcome
+    definition: Mean rating from 1 to 5 given by clients who answered the follow-up survey.
+    formula: mean of satisfaction ratings
+    plain_language: How satisfied clients were, out of 5.
+    data_source: Client survey
+    owner: Service owner
+    reporting: Quarterly
+
+  - id: cost_per_transaction
+    name: Cost per completed application
+    group: My service
+    fact: costs
+    numerator: {expression: sum(operating_cost)}
+    denominator: {expression: sum(completed), fact: transactions}
+    unit: currency
+    direction: lower_is_better
+    frequency: month
+    logic_model: input
+    definition: Operating cost of the service in the month divided by applications completed.
+    formula: operating cost / completed applications
+    plain_language: What each completed application costs to deliver.
+    data_source: Finance system and case management system
+    owner: Finance business partner
+    reporting: Monthly

@@ -1,0 +1,22 @@
+{
+  "key": "calgary_311_calls",
+  "title": "311 Call Center Daily Statistics",
+  "publisher": "The City of Calgary (311 & Insights)",
+  "page_url": "https://data.calgary.ca/d/rz7i-fryz",
+  "licence": "Open Government Licence - City of Calgary",
+  "licence_url": "https://data.calgary.ca/stories/s/u45n-7awa/",
+  "attribution": "Contains information licensed under the Open Government Licence - City of Calgary.",
+  "description": "Daily calls offered, answered and abandoned, with answer delays, for each 311 call centre queue.",
+  "socrata_domain": "data.calgary.ca",
+  "socrata_id": "rz7i-fryz",
+  "date_column": null,
+  "ckan_package": null,
+  "columns_requested": "all",
+  "date_window": null,
+  "source_url": "https://data.calgary.ca/resource/rz7i-fryz.csv?%24limit=50000&%24offset=0&%24order=%3Aid",
+  "downloaded_utc": "2026-12-22T19:32:10+00:00",
+  "rows": 1376,
+  "raw_file": "raw.csv",
+  "raw_sha256": "3fc3cc24f04e403c76b93888b451151f392973962a3933a39f935200db7818c0",
+  "tidy_file": "calgary_311_calls.parquet"
+}

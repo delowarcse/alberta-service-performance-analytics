@@ -1,0 +1,72 @@
+# Project config template for your own data.
+#
+# 1. Point each source at your file (CSV, TSV, Parquet, Excel, or a table in
+#    a DuckDB or SQLite database). Relative paths start from this file.
+# 2. Rename columns to the names used below, or change the names below.
+# 3. Declare the type of every date and number column in a CSV or Excel file:
+#    those are read as text otherwise.
+# 4. Run: perf run --config this-file.yaml, then perf dashboard.
+#
+# Everything here is optional except project, output_dir, kpi_file, sources
+# and facts. docs/configuration.md describes every setting.
+
+project: My service
+description: Applications to my service, measured against our service standards.
+output_dir: outputs
+kpi_file: kpis.yaml
+fiscal_year_start_month: 4      # April, as for the Government of Alberta
+
+sources:
+  - name: transactions
+    path: data/transactions.csv
+    description: One row per application
+    rename:
+      Application ID: transaction_id
+      Date Received: received_date
+      Date Completed: completed_date
+    types:
+      received_date: date
+      completed_date: date
+      satisfaction: int
+    # For dates written another way, give the format:
+    # date_formats: {received_date: "%d/%m/%Y"}
+    checks:
+      transaction_id: {nullable: false, unique: true}
+      received_date: {nullable: false, not_in_future: true}
+      completed_date: {not_before: received_date, not_in_future: true}
+      channel: {isin: [online, phone, in person, mail]}
+      satisfaction: {min: 1, max: 5}
+    rules:
+      - name: completed applications have a completion date
+        sql: NOT (status = 'completed' AND completed_date IS NULL)
+    freshness: {date_column: received_date, max_age_days: 35}
+
+  - name: costs
+    path: data/costs.csv
+    description: Operating cost by month
+    types: {month: date, operating_cost: float}
+    checks:
+      month: {nullable: false, unique: true}
+      operating_cost: {nullable: false, min: 0}
+
+facts:
+  - name: transactions
+    source: transactions
+    grain: application
+    date: received_date
+    dimensions:
+      channel: channel
+      region: region
+    measures:
+      transactions: "1"
+      completed: "CASE WHEN completed_date IS NOT NULL THEN 1 ELSE 0 END"
+      days_to_complete: date_diff('day', received_date, completed_date)
+      satisfaction: satisfaction
+
+  - name: costs
+    source: costs
+    grain: month
+    date: month
+    period: month
+    measures:
+      operating_cost: operating_cost

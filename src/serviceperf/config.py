@@ -70,6 +70,19 @@ class ColumnCheck(_Strict):
     tolerance: float = Field(default=0.0, ge=0, le=1)
 
 
+class RowRule(_Strict):
+    """A condition every row should meet, written in SQL over the source's columns.
+
+    A row where the condition cannot be evaluated (a missing value) is not
+    counted as failing: completeness is reported separately.
+    """
+
+    name: str
+    sql: str
+    description: str = ""
+    tolerance: float = Field(default=0.0, ge=0, le=1)
+
+
 class Freshness(_Strict):
     date_column: str
     # Older than this (counted from the run's as-of date) and the source is stale.
@@ -87,6 +100,7 @@ class SourceConfig(_Strict):
     # strptime formats for dates stored as text in another layout, e.g. "%d/%m/%Y".
     date_formats: dict[str, str] = Field(default_factory=dict)
     checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    rules: list[RowRule] = Field(default_factory=list)
     freshness: Freshness | None = None
     # An optional SQL condition applied when the source is loaded.
     filter: str | None = None
