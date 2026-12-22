@@ -71,4 +71,4 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.coverage.run]
 source = ["serviceperf"]
-omit = ["src/serviceperf/cli.py", "src/serviceperf/dashboard/*"]
+omit = ["src/serviceperf/cli.py", "src/serviceperf/__main__.py", "src/serviceperf/dashboard/*"]
