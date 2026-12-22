@@ -1,0 +1,28 @@
+# Working notes, not published
+CLAUDE.md
+PROJECT_BRIEF.md
+.claude/
+RELEASE_CHECKLIST.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Downloaded open data, generated data and outputs
+data/raw/
+data/synthetic/
+outputs/
+site/
+*.duckdb
+*.duckdb.wal
+.env
