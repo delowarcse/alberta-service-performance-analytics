@@ -266,16 +266,36 @@ class FeedbackConfig(_Strict):
     source: str
     text_column: str
     date_column: str
+    # Compare theme shares across this column, such as the version of a form.
     group_column: str | None = None
+    # Identifies each comment; needed only to check the themes against a truth file.
+    id_column: str | None = None
+    # How many themes to cut the tree into, or auto: where the tree has its
+    # largest gap between min_themes and max_themes. See feedback.py.
     n_themes: int | Literal["auto"] = "auto"
-    min_themes: int = 3
-    max_themes: int = 10
+    min_themes: int = Field(default=3, ge=2)
+    max_themes: int = Field(default=10, ge=2)
+    # Clustering compares every pair of distinct comments, so it uses at most
+    # this many; the rest join the theme they are closest to.
+    max_distinct: int = Field(default=3000, ge=100, le=20000)
+    examples: int = Field(default=5, ge=1, le=20)
+    # Opt-in: send each theme's masked example comments and top terms to
+    # Claude to name and describe it. Off by default; see feedback.py.
     summarizer: Literal["none", "anthropic"] = "none"
     model: str = "claude-opus-5-5"
     # A file with the true theme of each comment, for synthetic data only.
     truth: Path | None = None
-    truth_id_column: str = "session_id"
-    id_column: str = "session_id"
+    truth_id_column: str | None = None  # defaults to id_column
+
+    @model_validator(mode="after")
+    def _ranges(self) -> FeedbackConfig:
+        if self.min_themes > self.max_themes:
+            raise ValueError("feedback.min_themes is larger than feedback.max_themes")
+        if isinstance(self.n_themes, int) and self.n_themes < 2:
+            raise ValueError("feedback.n_themes must be at least 2, or auto")
+        if self.truth and not self.id_column:
+            raise ValueError("feedback.truth needs id_column to match comments to the truth")
+        return self
 
 
 class ExportConfig(_Strict):

@@ -225,60 +225,64 @@ def generate(cfg: SynthConfig | None = None) -> SynthData:
 # Satisfaction survey and free-text feedback
 # --------------------------------------------------------------------------
 
-# Each theme has several phrasings so that clustering has real work to do.
+# Each theme has several phrasings. Like real comments about one problem,
+# they mostly share the words for it (address, upload, payment), and a few
+# words cross themes (documents, proof of address, clear), so grouping them
+# is possible but not trivial. The number of phrasings per theme fixes the
+# random draws, so changing the wording changes nothing else in the data.
 THEMES: dict[str, list[str]] = {
     "address lookup": [
-        "The address search could not find my street.",
-        "I had to type my address three times before it was accepted.",
+        "The address lookup could not find my street.",
+        "I had to type my address three times before the address lookup accepted it.",
         "Address lookup kept saying my postal code was not valid.",
-        "Could not find my rural address in the list.",
+        "Could not find my rural address in the address search.",
         "The address field cleared itself when I went back a page.",
-        "It would not accept my apartment number in the address.",
+        "The address lookup would not accept my apartment number.",
         "Address search is very slow and then shows nothing.",
         "My new address is not in the address lookup yet.",
     ],
     "document upload": [
-        "The upload kept failing for my PDF.",
-        "It would not accept a photo of my document.",
-        "The file size limit is too small for scanned documents.",
-        "Uploading my proof of residence failed twice.",
+        "The document upload kept failing for my PDF.",
+        "Upload would not accept a photo of my document.",
+        "The upload size limit is too small for scanned documents.",
+        "Uploading my proof of residence document failed twice.",
         "I could not tell if my document upload worked.",
-        "Upload button does nothing on my computer.",
+        "The upload button does nothing when I pick a file.",
     ],
     "payment": [
         "The payment page timed out and I am not sure if I was charged.",
-        "My credit card was declined but it works everywhere else.",
+        "My credit card payment was declined but the card works everywhere else.",
         "Payment failed at the last step and I had to start over.",
-        "No confirmation of payment was shown after I paid.",
-        "I was charged twice for one renewal.",
+        "No payment confirmation was shown after I paid.",
+        "I was charged twice for one renewal payment.",
     ],
     "sign in": [
         "Could not sign in to my account.",
-        "The password reset email never arrived.",
-        "It logged me out in the middle of the form.",
-        "Too many steps to verify my identity before I could start.",
-        "Sign in page kept looping back to the start.",
+        "The password reset email never arrived so I could not sign in.",
+        "It signed me out of my account in the middle of the form.",
+        "Too many steps to verify my account before I could sign in.",
+        "The sign in page kept looping back to the start.",
     ],
     "mobile layout": [
         "The buttons are too small on my phone.",
-        "The form does not fit on a mobile screen.",
+        "The form does not fit on my phone screen.",
         "Hard to read the text on my phone.",
         "On mobile the next button is hidden under the keyboard.",
-        "Scrolling on my phone keeps jumping back to the top.",
+        "Scrolling on my phone keeps jumping back to the top of the screen.",
     ],
     "unclear instructions": [
-        "I was not sure which documents I needed.",
+        "The instructions did not say which documents I needed.",
         "The instructions about eligibility were confusing.",
-        "It was not clear what counts as proof of address.",
-        "The form uses terms I did not understand.",
-        "I could not find out how long the renewal takes.",
+        "The instructions were not clear about what counts as proof of address.",
+        "The form uses terms the instructions never explain.",
+        "The instructions do not say how long the renewal takes.",
     ],
     "fast and easy": [
         "Quick and easy, done in five minutes.",
-        "Much faster than going in person.",
-        "Simple process, thank you.",
+        "Much faster and easier than going in person.",
+        "Simple and easy process, thank you.",
         "Easy to follow and the confirmation came right away.",
-        "Very smooth renewal this year.",
+        "Very quick and easy renewal this year.",
         "Clear and quick, no problems at all.",
     ],
 }

@@ -227,6 +227,11 @@ feedback:
   text_column: feedback_text
   date_column: response_date
   group_column: version
+  id_column: session_id
+  # Seven themes were planted in the synthetic comments, so the check
+  # against the truth uses seven. With n_themes: auto the tool chooses for
+  # itself; docs/methods.md reports how both choices compare.
+  n_themes: 7
   truth: ../data/synthetic/epermit/feedback_truth.csv
 
 export:

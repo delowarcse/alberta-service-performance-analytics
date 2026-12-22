@@ -8,7 +8,7 @@ import duckdb
 import pytest
 import yaml
 
-from serviceperf import impact, metrics, quality, synth, warehouse
+from serviceperf import feedback, impact, metrics, quality, synth, warehouse
 from serviceperf.config import config_from_dict, load_config, load_kpis
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +81,7 @@ def test_demo_runs_on_the_bundled_sample(tmp_path):
         assert failed == []
         results = {r.kpi.id: r for r in metrics.compute_all(con, cfg, kpis, log=lambda m: None)}
         impacts = [impact.run(con, cfg, kpis, imp) for imp in cfg.impact]
+        themes = feedback.run(con, cfg.feedback, seed=cfg.seed, log=lambda m: None).summary
     finally:
         con.close()
     assert results["requests_closed_30d"].latest["period_label"] == "October 2026"
@@ -92,3 +93,5 @@ def test_demo_runs_on_the_bundled_sample(tmp_path):
     assert (its["periods_before"], its["periods_after"]) == (13, 13)
     assert impacts[0]["methods"]["A/B test"]["sample_ratio_ok"]
     assert "the true effect is known" in impacts[0]["narrative"]
+    assert themes["n_themes"] == 7 and themes["evaluation"]["adjusted_rand_index"] > 0.9
+    assert themes["groups"]["p_value"] < 0.001
