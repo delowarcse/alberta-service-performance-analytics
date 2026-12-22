@@ -16,14 +16,9 @@ import streamlit as st
 
 from serviceperf.dashboard import charts, data
 from serviceperf.dashboard.theme import palette
+from serviceperf.kpidoc import STAGES, table_rows
 from serviceperf.metrics import fmt_value
 
-STAGES = {
-    "input": ("Inputs", "What the service spends: staff, money, systems."),
-    "activity": ("Activities", "What the service does with them."),
-    "output": ("Outputs", "What it delivers: requests handled, calls answered, sessions."),
-    "outcome": ("Outcomes", "What changes for the people served: speed, success, satisfaction."),
-}
 RANGES = {"All periods": None, "Last 3 years": 36, "Last 12 months": 12}
 
 _PATH: Path | None = None
@@ -527,28 +522,7 @@ def dictionary() -> None:
             names = [k.name for k in out.kpis.kpis if k.logic_model == stage]
             st.markdown("\n".join(f"- {_md(n)}" for n in names) if names else "None defined")
     st.subheader("Definitions")
-    rows = []
-    for k in out.kpis.kpis:
-        target = fmt_value(k, k.target) if k.target is not None else ""
-        rows.append(
-            {
-                "KPI": k.name,
-                "Group": k.group,
-                "In plain language": k.plain_language,
-                "Definition": k.definition,
-                "Formula": k.formula,
-                "Better when": {
-                    "higher_is_better": "higher",
-                    "lower_is_better": "lower",
-                    "neutral": "neither",
-                }[k.direction],
-                "Target": target + (f" ({k.target_note})" if target and k.target_note else ""),
-                "Reported": k.reporting or k.frequency,
-                "Owner": k.owner,
-                "Source": k.data_source,
-            }
-        )
-    table = pd.DataFrame(rows)
+    table = pd.DataFrame(table_rows(out.kpis))
     st.dataframe(table, hide_index=True, width="stretch")
     st.download_button(
         "Download the dictionary (CSV)",

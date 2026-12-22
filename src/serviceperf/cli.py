@@ -9,6 +9,7 @@ perf kpis       compute every KPI in the KPI file
 perf impact     analyse the releases in the config
 perf feedback   find themes in free-text feedback
 perf dashboard  open the Streamlit dashboard
+perf docs       write the KPI dictionary and data model as Markdown
 perf download   fetch the public demo datasets in full
 perf synth      generate the synthetic ePermit service data
 
@@ -46,11 +47,11 @@ def _config_path(args) -> Path:
     )
 
 
-def _load(args):
+def _load(args, check_files: bool = True):
     from serviceperf.config import load_config
 
     path = _config_path(args)
-    cfg, kpis = load_config(path)
+    cfg, kpis = load_config(path, check_files=check_files)
     return path, cfg, kpis
 
 
@@ -194,18 +195,32 @@ def dashboard(
     app = Path(__file__).parent / "dashboard" / "app.py"
     cmd = [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(port)]
     # Only this machine can open it unless --address says otherwise: the data may
-    # not be public. The theme flags carry the palette and turn off usage statistics.
-    cmd += ["--server.address", address, *cli_flags()]
+    # not be public. A wildcard address (as in Docker) is still opened as localhost.
+    host = "localhost" if address in ("localhost", "127.0.0.1", "0.0.0.0", "::") else address
+    # Naming the browser address also keeps the dashboard offline: without it, a
+    # headless Streamlit on a wildcard address asks checkip.amazonaws.com for
+    # this machine's public IP to print it. The theme flags carry the palette and
+    # turn off usage statistics.
+    cmd += ["--server.address", address, "--browser.serverAddress", host, *cli_flags()]
     if headless:
         cmd += ["--server.headless", "true"]
     cmd += ["--", "--config", str(Path(path).resolve())]
-    host = "localhost" if address in ("localhost", "127.0.0.1") else address
     print(f"Starting the dashboard on http://{host}:{port} (Ctrl+C stops it)", flush=True)
     return subprocess.call(cmd)
 
 
 def _cmd_dashboard(args) -> int:
     return dashboard(_config_path(args), args.port, args.headless, args.address)
+
+
+def _cmd_docs(args) -> int:
+    from serviceperf import kpidoc
+
+    path, cfg, kpis = _load(args, check_files=False)
+    out = Path(args.out) if args.out else cfg.output_dir
+    for p in kpidoc.write(cfg, kpis, out, path.as_posix()):
+        print(f"wrote {p}")
+    return 0
 
 
 def demo_root(target: Path) -> Path:
@@ -237,7 +252,7 @@ def _cmd_demo(args) -> int:
     path = root / DEMO_CONFIG
     code = run_all(path, simulate=not args.no_simulation)
     if code == 0 and not args.no_dashboard:
-        return dashboard(path, args.port)
+        return dashboard(path, args.port, args.headless, args.address)
     return code
 
 
@@ -260,9 +275,14 @@ def _cmd_download(args) -> int:
     from serviceperf import opendata
 
     keys = args.dataset or list(opendata.DATASETS)
+    if args.file and len(keys) != 1:
+        raise ValueError("--file tidies files for one dataset: name it with --dataset")
     for key in keys:
-        print(f"Downloading {key}")
-        opendata.download(key, Path(args.out), start=args.start, end=args.end, refresh=args.refresh)
+        print(f"Tidying {key} from {len(args.file)} file(s)" if args.file else f"Downloading {key}")
+        opendata.download(
+            key, Path(args.out), start=args.start, end=args.end, refresh=args.refresh,
+            files=args.file,
+        )  # fmt: skip
     return 0
 
 
@@ -294,6 +314,8 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("demo", help="run everything on the bundled sample and open the dashboard")
     d.add_argument("--dir", default="perf-demo", help="where to copy the demo outside the repo")
     d.add_argument("--port", type=int, default=8501)
+    d.add_argument("--address", default="localhost", help="interface for the dashboard")
+    d.add_argument("--headless", action="store_true", help="do not open a browser")
     d.add_argument("--no-dashboard", action="store_true", help="stop after the analysis")
     d.add_argument("--no-simulation", action="store_true", help="skip the impact simulation")
     d.add_argument("--refresh", action="store_true", help="regenerate the synthetic data")
@@ -325,6 +347,8 @@ def build_parser() -> argparse.ArgumentParser:
         default="localhost",
         help="interface to serve on (default: localhost; 0.0.0.0 shares it on your network)",
     )
+    doc = with_config("docs", "write the KPI dictionary and data model as Markdown", _cmd_docs)
+    doc.add_argument("--out", help="folder for kpis.md and data-model.md (default: output_dir)")
 
     dl = sub.add_parser("download", help="fetch the public demo datasets in full")
     dl.add_argument("--dataset", action="append", help="dataset key (repeatable; default: all)")
@@ -332,6 +356,11 @@ def build_parser() -> argparse.ArgumentParser:
     dl.add_argument("--start", help="first date for datasets with a date window (YYYY-MM-DD)")
     dl.add_argument("--end", help="last date for datasets with a date window (YYYY-MM-DD)")
     dl.add_argument("--refresh", action="store_true", help="download again, ignoring saved pages")
+    dl.add_argument(
+        "--file",
+        action="append",
+        help="tidy a file saved by hand instead of downloading (repeatable; one --dataset)",
+    )
     dl.set_defaults(func=_cmd_download)
 
     s = sub.add_parser("synth", help="generate the synthetic ePermit service data")

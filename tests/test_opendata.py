@@ -165,3 +165,47 @@ def test_socrata_pages_resume_only_for_the_same_query(tmp_path, monkeypatch):
     assert len(calls) == 2  # a different window starts again
     opendata.download("calgary_311_requests", tmp_path, start="2025-01-01", refresh=True, **quiet)
     assert len(calls) == 3
+
+
+def _no_network(url, **kw):
+    raise AssertionError(f"tried to download {url}")
+
+
+def test_files_saved_by_hand_need_no_network(tmp_path, monkeypatch):
+    monkeypatch.setattr(opendata, "_get", _no_network)
+    header = (
+        "service_request_id,requested_date,closed_date,status_description,source,"
+        "service_name,agency_responsible,comm_name\n"
+    )
+    pages = []
+    for i, row in enumerate(
+        [
+            "1,2026-01-05T00:00:00.000,,Open,App,Pothole,Roads,X\n",
+            "2,2026-01-06T00:00:00.000,,Open,Web,Pothole,Roads,Y\n",
+        ]
+    ):
+        page = tmp_path / f"page{i}.csv"
+        page.write_text(header + row, encoding="utf-8")
+        pages.append(page)
+    out = opendata.download("calgary_311_requests", tmp_path / "raw", files=pages, log=print)
+    prov = opendata.load_provenance(out)
+    assert prov["rows"] == 2 and prov["saved_by_hand"] == ["page0.csv", "page1.csv"]
+    assert prov["source_url"].startswith("https://data.calgary.ca/resource/iahh-g8bj.csv")
+
+    book = tmp_path / "alis.xlsx"
+    _alis_workbook(book)
+    out = opendata.download("alis_web_traffic", tmp_path / "raw", files=[book], log=print)
+    assert opendata.load_provenance(out)["saved_by_hand"] == ["alis.xlsx"]
+    with pytest.raises(ValueError, match="one workbook"):
+        opendata.download("alis_web_traffic", tmp_path / "raw", files=[book, book])
+
+
+def test_files_saved_by_hand_with_the_wrong_columns(tmp_path, monkeypatch):
+    monkeypatch.setattr(opendata, "_get", _no_network)
+    export = tmp_path / "export.csv"
+    # The portal's export button writes display names, not the API's field names.
+    export.write_text("Service Request ID,Requested Date\n1,2026-01-05\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="API query instead of the portal's export"):
+        opendata.download("calgary_311_requests", tmp_path / "raw", files=[export])
+    with pytest.raises(FileNotFoundError):
+        opendata.download("calgary_311_requests", tmp_path / "raw", files=[tmp_path / "x.csv"])

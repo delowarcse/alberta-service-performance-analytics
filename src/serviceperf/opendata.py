@@ -212,6 +212,32 @@ def _download_ckan_xlsx(ds: OpenDataset, raw_dir: Path, log) -> tuple[Path, str]
     return out, res["url"]
 
 
+def _from_files(ds: OpenDataset, raw_dir: Path, files: list[Path]) -> tuple[Path, datetime]:
+    """Files saved by hand when the automatic download is not possible.
+
+    They must be what the download itself would fetch: for the City of Calgary
+    datasets, the CSV pages of the API query (socrata_query_url), and for
+    alis.alberta.ca, the XLSX workbook from the dataset page.
+    """
+    files = [Path(f) for f in files]
+    missing = [str(f) for f in files if not f.exists()]
+    if missing:
+        raise FileNotFoundError(f"File not found: {', '.join(missing)}")
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    if ds.socrata_id:
+        out = raw_dir / "raw.csv"
+        frames = [pd.read_csv(f, dtype=str, keep_default_na=False) for f in files]
+        pd.concat(frames, ignore_index=True).to_csv(out, index=False)
+    else:
+        if len(files) != 1:
+            raise ValueError(f"{ds.key} is published as one workbook: give one --file")
+        out = raw_dir / "raw.xlsx"
+        shutil.copyfile(files[0], out)
+    # The best record of when the data was fetched is when the file was saved.
+    saved = min(f.stat().st_mtime for f in files)
+    return out, datetime.fromtimestamp(saved, timezone.utc)
+
+
 # --------------------------------------------------------------------------
 # Tidy steps
 # --------------------------------------------------------------------------
@@ -343,11 +369,13 @@ def download(
     end: str | None = None,
     log=print,
     refresh: bool = False,
+    files: list[Path] | None = None,
 ) -> Path:
     """Download one dataset, tidy it and write data_dir/<key>.parquet plus provenance.
 
     An interrupted download of a large dataset resumes from its saved pages;
-    `refresh` discards them and fetches everything again.
+    `refresh` discards them and fetches everything again. `files` tidies
+    files saved by hand instead of fetching (see _from_files).
     """
     if key not in DATASETS:
         raise ValueError(f"Unknown dataset '{key}'. Choose from: {', '.join(DATASETS)}")
@@ -356,14 +384,30 @@ def download(
     end = end or ds.defaults.get("end")
     raw_dir = Path(data_dir) / key
     raw_dir.mkdir(parents=True, exist_ok=True)
-    if ds.socrata_id:
+    if files:
+        raw, fetched = _from_files(ds, raw_dir, files)
+        source_url = (
+            socrata_query_url(ds, 0, start, end).replace("$offset=0&", "")
+            if ds.socrata_id
+            else ds.page_url
+        )
+    elif ds.socrata_id:
         raw, fetched = _download_socrata(ds, raw_dir, start, end, refresh, log)
         source_url = socrata_query_url(ds, 0, start, end).replace("$offset=0&", "")
     else:
         fetched = datetime.now(timezone.utc)
         raw, source_url = _download_ckan_xlsx(ds, raw_dir, log)
     downloaded = fetched.isoformat(timespec="seconds")
-    tidy = TIDY[key](raw)
+    try:
+        tidy = TIDY[key](raw)
+    except KeyError as exc:
+        if not files:
+            raise
+        raise RuntimeError(
+            f"{key}: the file is missing the column {exc}. Save the data from the API "
+            f"query instead of the portal's export button, which renames the columns: "
+            f"{source_url}"
+        ) from exc
     out = Path(data_dir) / f"{key}.parquet"
     tidy.to_parquet(out, index=False)
     provenance = {
@@ -377,6 +421,8 @@ def download(
         "raw_sha256": _sha256(raw),
         "tidy_file": out.name,
     }
+    if files:
+        provenance["saved_by_hand"] = [Path(f).name for f in files]
     (Path(data_dir) / f"{key}.provenance.json").write_text(
         json.dumps(provenance, indent=2), "utf-8"
     )

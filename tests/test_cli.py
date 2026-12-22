@@ -138,9 +138,17 @@ def test_dashboard_starts_streamlit_with_the_config(project, monkeypatch):
     assert cmd[cmd.index("--server.port") + 1] == "8600"
     assert "--server.headless" in cmd
     assert cmd[cmd.index("--server.address") + 1] == "localhost"
+    assert cmd[cmd.index("--browser.serverAddress") + 1] == "localhost"
     assert "--browser.gatherUsageStats=false" in cmd
     assert "--theme.dark.backgroundColor=#0b0b0b" in cmd
     assert cmd[-2:] == ["--config", str(project.resolve())]
+
+    # In a container the server listens everywhere, but the browser address
+    # stays named, so Streamlit never looks up the public IP to print it.
+    assert cli.main(["dashboard", "--config", str(project), "--address", "0.0.0.0"]) == 0
+    cmd = calls[1]
+    assert cmd[cmd.index("--server.address") + 1] == "0.0.0.0"
+    assert cmd[cmd.index("--browser.serverAddress") + 1] == "localhost"
 
     monkeypatch.setattr(cli.importlib.util, "find_spec", lambda name: None)
     assert cli.main(["dashboard", "--config", str(project)]) == 2
@@ -157,12 +165,17 @@ def test_demo_runs_from_a_copy_of_the_packaged_files(tmp_path, monkeypatch):
     assert cli.demo_root(Path("perf-demo")) == root  # copied once, then reused
 
     runs = []
+    served = []
     monkeypatch.setattr(cli, "run_all", lambda path, **kw: runs.append((path, kw)) or 0)
-    monkeypatch.setattr(cli, "dashboard", lambda path, port: 0)
+    monkeypatch.setattr(cli, "dashboard", lambda *a: served.append(a) or 0)
     monkeypatch.setattr(synth, "write", lambda out: runs.append(out))
     assert cli.main(["demo", "--no-simulation"]) == 0
     assert runs[0] == Path("perf-demo") / "data" / "synthetic" / "epermit"
     assert runs[1] == (Path("perf-demo") / "configs" / "demo.yaml", {"simulate": False})
+    assert served[-1][1:] == (8501, False, "localhost")
+    # The Docker image serves the dashboard beyond the container.
+    assert cli.main(["demo", "--address", "0.0.0.0", "--headless", "--port", "9000"]) == 0
+    assert served[-1][1:] == (9000, True, "0.0.0.0")
 
 
 def test_demo_needs_the_packaged_files(tmp_path, monkeypatch):
@@ -175,7 +188,12 @@ def test_download_and_synth(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(opendata, "download", lambda key, out, **kw: calls.append((key, kw)))
     assert cli.main(["download", "--dataset", "alis_web_traffic", "--refresh"]) == 0
-    assert calls == [("alis_web_traffic", {"start": None, "end": None, "refresh": True})]
+    expected = {"start": None, "end": None, "refresh": True, "files": None}
+    assert calls == [("alis_web_traffic", expected)]
+    assert cli.main(["download", "--dataset", "alis_web_traffic", "--file", "a.xlsx"]) == 0
+    assert calls[-1][1]["files"] == ["a.xlsx"]
+    # Files saved by hand belong to one dataset.
+    assert cli.main(["download", "--file", "a.csv"]) == 2
     out = tmp_path / "synth"
     assert cli.main(["synth", "--out", str(out), "--seed", "3"]) == 0
     assert json.loads((out / "truth.json").read_text(encoding="utf-8"))["config"]["seed"] == 3

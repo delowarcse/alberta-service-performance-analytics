@@ -325,14 +325,15 @@ def _stl_with_outliers(y: np.ndarray, period: int, scale: np.ndarray, usable: np
 
     Plain STL lets a one-off drop pull down that month's seasonal estimate, so
     the same month in other years then looks unusually high (an echo). Robust
-    STL resists the drop but its remainder is heavy-tailed: on clean simulated
-    series it flagged about one point in seven. So the remainder comes from
-    plain STL, and the most extreme value beyond the threshold is replaced by
-    the robust fit's value for that period (which the outlier did not distort)
-    before refitting, until none is left, in the spirit of the extreme-value
-    replacement in X-11. On simulated series this flagged about one point in
-    150 when nothing was wrong, found 95% of 6-standard-deviation outliers and
-    all larger ones, and almost never produced an echo.
+    STL resists the drop but its remainder is heavy-tailed, so it flags many
+    clean points. So the remainder comes from plain STL, and the most extreme
+    value beyond the threshold is replaced by the robust fit's value for that
+    period (which the outlier did not distort) before refitting, until none is
+    left, in the spirit of the extreme-value replacement in X-11. On simulated
+    monthly series (scripts/check_methods.py) this flagged 0.4% of periods
+    when nothing was wrong, found 96% of 6-standard-deviation outliers and all
+    8-standard-deviation ones, and left an echo in another year in 1 to 2% of
+    series.
     """
     from statsmodels.tsa.seasonal import STL
 
@@ -401,8 +402,10 @@ def analyse(series: pd.DataFrame, freq: str, fiscal_start_month: int = 4) -> dic
         # STL finds some seasonal shape even in noise, so the pattern is only
         # reported when it passes the F-test for stable seasonality used in
         # X-11 and X-13ARIMA-SEATS: a one-way ANOVA of the detrended values by
-        # position in the cycle, at the 0.1% level. On pure noise it fired
-        # about 0.3% of the time; a rank test fired 10% after detrending.
+        # position in the cycle, at the 0.1% level. On five years of simulated
+        # monthly noise it reported a season 1.5% of the time; a Kruskal-Wallis
+        # test never did, but it found a real cycle of one noise standard
+        # deviation half as often (32% against 67%; scripts/check_methods.py).
         detrended = pd.Series(work - trend)
         groups = [g.to_numpy() for _, g in detrended.groupby(positions)]
         season_p = float(stats.f_oneway(*groups).pvalue)

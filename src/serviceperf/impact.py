@@ -63,9 +63,10 @@ def _interval(est: float, se: float, alpha: float, df: float | None = None) -> t
 
 def _blocks(part: pd.DataFrame) -> pd.DataFrame:
     # Seven-day blocks: one day's noise carries into the next, so days are not
-    # independent, but weeks nearly are. Day-level variances gave 88% coverage
-    # for a nominal 95% in simulation; weekly blocks gave 92%, the rest being
-    # the bias this method cannot remove.
+    # independent, but weeks nearly are. Day-level variances gave about 88%
+    # coverage for a nominal 95% when this was developed; weekly blocks give
+    # 91.5% in the demo's simulation, the rest being the bias this method
+    # cannot remove.
     part = part.reset_index(drop=True)
     return part.groupby(part.index // 7)[["num", "den"]].sum()
 
@@ -127,12 +128,12 @@ def its(
     The level change b2 is the immediate effect and b3 any change in trend.
     By default the days are summed into seven-day bins counted from the
     release, so no bin straddles it, and the model is fitted to the 91 days
-    (13 weeks) either side. In simulation from the synthetic generator this
-    gave 94% coverage for a nominal 95% and no measurable bias; daily data
-    with Newey-West errors gave only 87%, because the errors are correlated
-    from day to day and Newey-West corrects that too little in samples this
-    small. Using every day available biased the estimate, because the
-    service's seasonal peak then fell inside the comparison.
+    (13 weeks) either side. Over the demo's 200 simulated releases this gave
+    94.0% coverage for a nominal 95% and no measurable bias; daily data with
+    Newey-West errors (frequency: day) gave 88.5%, because the errors are
+    correlated from day to day and Newey-West corrects that too little in
+    samples this small. Using every day available biased the estimate,
+    because the service's seasonal peak then fell inside the comparison.
     """
     from statsmodels.regression.linear_model import WLS
 
