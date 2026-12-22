@@ -60,6 +60,18 @@ def test_consistency_checks(tmp_path, synth_dir):
     raw["impact"] = [
         {"name": "a", "kpi": "nope", "release_date": "2025-10-01"},
         {"name": "b", "kpi": "sessions", "release_date": "2025-10-01"},
+        {
+            "name": "c",
+            "kpi": "cost_per_completion",
+            "release_date": "2025-10-01",
+            "experiment": {
+                "arm_column": "arm",
+                "control": "A",
+                "treatment": "B",
+                "start": "2025-09-02",
+                "end": "2025-09-30",
+            },
+        },
     ]
     with pytest.raises(ConfigError) as err:
         load_config(_write(tmp_path, raw, kpis))
@@ -70,6 +82,7 @@ def test_consistency_checks(tmp_path, synth_dir):
     assert "holds one row per month" in msg
     assert "KPI 'nope', which is not in the KPI file" in msg
     assert "needs a ratio KPI" in msg
+    assert "'cost_per_completion' is in 'currency'" in msg
 
 
 def test_missing_source_file(tmp_path, synth_dir):

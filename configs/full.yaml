@@ -216,6 +216,11 @@ impact:
       end: 2025-09-30
     # Known only because the data are synthetic: 6.0 percentage points.
     true_effect: 0.06
+    # Re-run every method on 200 fresh draws from the generator and report
+    # how often each 95% interval contains the true effect.
+    simulation:
+      truth_file: ../data/synthetic/epermit/truth.json
+      runs: 200
 
 feedback:
   source: epermit_survey

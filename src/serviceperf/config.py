@@ -224,6 +224,17 @@ class Experiment(_Strict):
     treatment: str
     start: dt.date
     end: dt.date
+    # The planned share of trials in the treatment arm, for the sample ratio check.
+    treatment_share: float = Field(default=0.5, gt=0, lt=1)
+
+
+class Simulation(_Strict):
+    """Re-run the methods on fresh synthetic draws to check them against the truth."""
+
+    # The truth.json that perf synth writes next to the data it generates.
+    truth_file: Path
+    runs: int = Field(default=200, ge=10)
+    seed: int = 1000
 
 
 class ImpactConfig(_Strict):
@@ -235,7 +246,11 @@ class ImpactConfig(_Strict):
     # exposed only part of the traffic to the change.
     exclude_start: dt.date | None = None
     exclude_end: dt.date | None = None
-    frequency: Literal["day", "week"] = "day"
+    # The time series model sums days into weeks and uses 91 days either side
+    # of the release; impact.its explains why (simulated coverage).
+    frequency: Literal["day", "week"] = "week"
+    its_window_days: int | None = Field(default=91, ge=42)
+    # Weekday terms in the daily model; weekly bins already balance the week.
     day_of_week_effects: bool = True
     before_after_days: int = Field(default=56, ge=7)
     experiment: Experiment | None = None
@@ -244,6 +259,7 @@ class ImpactConfig(_Strict):
     minimum_detectable_effect: float | None = None
     # Only for synthetic data, where the true effect is known.
     true_effect: float | None = None
+    simulation: Simulation | None = None
 
 
 class FeedbackConfig(_Strict):
@@ -370,6 +386,9 @@ def config_from_dict(raw: dict, base_dir: Path, label: str = "config") -> Projec
         s.path = _resolve(base_dir, s.path)
     if cfg.feedback and cfg.feedback.truth:
         cfg.feedback.truth = _resolve(base_dir, cfg.feedback.truth)
+    for imp in cfg.impact:
+        if imp.simulation:
+            imp.simulation.truth_file = _resolve(base_dir, imp.simulation.truth_file)
     return cfg
 
 
@@ -423,6 +442,11 @@ def check_consistency(cfg: ProjectConfig, kpis: KPIDictionary) -> None:
             problems.append(
                 f"impact '{imp.name}' needs a ratio KPI (numerator and denominator) so it can "
                 f"count successes and trials; '{k.id}' is a single expression"
+            )
+        elif imp.experiment and k.unit != "percent":
+            problems.append(
+                f"impact '{imp.name}' has an A/B test, which compares two proportions, so its "
+                f"KPI must be a share of trials (unit 'percent'); '{k.id}' is in '{k.unit}'"
             )
     if problems:
         raise ConfigError("Config and KPI file disagree:\n  - " + "\n  - ".join(problems))

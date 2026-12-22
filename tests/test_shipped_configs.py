@@ -8,7 +8,7 @@ import duckdb
 import pytest
 import yaml
 
-from serviceperf import metrics, quality, synth, warehouse
+from serviceperf import impact, metrics, quality, synth, warehouse
 from serviceperf.config import config_from_dict, load_config, load_kpis
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +68,7 @@ def test_demo_runs_on_the_bundled_sample(tmp_path):
         if src["name"].startswith("epermit_"):
             src["path"] = str(epermit / Path(src["path"]).name)
     raw["feedback"]["truth"] = str(epermit / "feedback_truth.csv")
+    raw["impact"][0]["simulation"] = {"truth_file": str(epermit / "truth.json"), "runs": 10}
     cfg = config_from_dict(raw, CONFIGS)
     kpis = load_kpis(cfg.kpi_file)
     db = cfg.output_dir / "warehouse.duckdb"
@@ -79,6 +80,7 @@ def test_demo_runs_on_the_bundled_sample(tmp_path):
         failed = [c for c in rep["checks"] if c["status"] == "fail"]
         assert failed == []
         results = {r.kpi.id: r for r in metrics.compute_all(con, cfg, kpis, log=lambda m: None)}
+        impacts = [impact.run(con, cfg, kpis, imp) for imp in cfg.impact]
     finally:
         con.close()
     assert results["requests_closed_30d"].latest["period_label"] == "October 2026"
@@ -86,3 +88,7 @@ def test_demo_runs_on_the_bundled_sample(tmp_path):
     assert results["alis_sessions"].latest["period_label"] == "Q2 2026-27"
     assert results["epermit_cost_per_completion"].latest["period_label"] == "December 2025"
     assert 0.8 < results["requests_closed_30d"].latest["value"] < 0.95
+    its = impacts[0]["methods"]["interrupted time series"]
+    assert (its["periods_before"], its["periods_after"]) == (13, 13)
+    assert impacts[0]["methods"]["A/B test"]["sample_ratio_ok"]
+    assert "the true effect is known" in impacts[0]["narrative"]

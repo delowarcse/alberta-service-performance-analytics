@@ -223,8 +223,12 @@ def compute_series(
     """One row per period (and dimension member): value, numerator, denominator, flags."""
     freq = freq or kpi.frequency
     _check_frequency(cfg, kpi, freq)
-    if dimension and dimension not in kpi.dimensions:
-        raise ConfigError(f"KPI '{kpi.id}' has no dimension '{dimension}'")
+    # Any dimension of the KPI's facts will do; kpi.dimensions only chooses
+    # the drill-downs shown by default.
+    if dimension:
+        for fname in kpi.facts_used():
+            if dimension not in cfg.fact(fname).dimensions:
+                raise ConfigError(f"KPI '{kpi.id}': fact '{fname}' has no dimension '{dimension}'")
     keys = ["period_start"] + (["member"] if dimension else [])
 
     if kpi.is_ratio:

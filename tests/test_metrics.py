@@ -186,7 +186,7 @@ def test_maturity_and_errors(con_cfg):
     assert r.latest["year_ago"] is None
     with pytest.raises(ConfigError, match="cannot be shown by day"):
         metrics.compute_series(con, cfg, kpis.get("cost_per_completion"), "day")
-    with pytest.raises(ConfigError, match="no dimension"):
+    with pytest.raises(ConfigError, match="has no dimension 'browser'"):
         metrics.compute_series(con, cfg, kpis.get("sessions"), "month", "browser")
     bad = kpis.get("sessions").model_copy(update={"expression": "sum(nope)"})
     with pytest.raises(ConfigError, match="SQL for fact 'sessions' failed"):
