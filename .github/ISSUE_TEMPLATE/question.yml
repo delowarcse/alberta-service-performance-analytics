@@ -1,0 +1,11 @@
+name: Question
+description: Ask how to do something
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you are trying to do and what you have tried. Please check the FAQ and the configuration reference first. Never include real personal or confidential information.
+    validations:
+      required: true

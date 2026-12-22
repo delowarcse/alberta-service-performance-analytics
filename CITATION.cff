@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "alberta-service-performance-analytics: a performance measurement framework and KPI dashboard for public services"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/delowarcse/alberta-service-performance-analytics"
+url: "https://delowarcse.github.io/alberta-service-performance-analytics/"
+abstract: >-
+  An open-source Python framework for measuring public service performance.
+  One YAML file defines each KPI with its formula, target, owner and logic
+  model stage, and drives data validation, a DuckDB star schema with a Power BI
+  export, KPI computation with trend, seasonality and anomaly flags, release
+  impact analysis by before and after comparison, interrupted time series and
+  A/B testing, feedback theme discovery, and a Streamlit dashboard,
+  demonstrated on Calgary and Alberta open data and a synthetic service with a
+  known release effect.
+keywords:
+  - performance measurement
+  - key performance indicators
+  - logic model
+  - interrupted time series
+  - A/B testing
+  - open data
+  - public sector
+  - Alberta
+authors:
+  - family-names: Hossain
+    given-names: Delowar

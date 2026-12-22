@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+outputs
+perf-demo
+site
+data/raw
+data/synthetic
+docs
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+CLAUDE.md
+PROJECT_BRIEF.md
+RELEASE_CHECKLIST.md
+.claude

@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a capability or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to measure or report, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How you would like it to work. Config keys, KPI definitions or command examples help.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Who would use this (for example a performance team, a service owner, a nonprofit), and any privacy considerations.

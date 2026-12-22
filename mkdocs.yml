@@ -1,0 +1,49 @@
+site_name: alberta-service-performance-analytics
+site_description: Performance measurement framework, KPI dashboard and release impact analysis for public services
+site_url: https://delowarcse.github.io/alberta-service-performance-analytics/
+repo_url: https://github.com/delowarcse/alberta-service-performance-analytics
+repo_name: delowarcse/alberta-service-performance-analytics
+copyright: Copyright 2026 Delowar Hossain. MIT licence.
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Use your own data: tutorial-own-data.md
+  - Configuration: configuration.md
+  - The framework:
+      - Performance framework: framework.md
+      - KPI dictionary: kpis.md
+      - Data model: data-model.md
+  - Methods: methods.md
+  - Results: results.md
+  - Dashboard: dashboard.md
+  - Power BI: powerbi.md
+  - Data, privacy and governance: data.md
+  - Performance: performance.md
+  - FAQ: faq.md
+  - Adoption plan: adoption.md

@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please never paste real personal or confidential information. Reproduce the problem with the demo (`perf demo`), synthetic data (`perf synth`) or a few made-up rows.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Commands, the relevant part of your project config and KPI file (with paths and names changed), and the full error message.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `perf --version`, plus your Python version and operating system.
+    validations:
+      required: true

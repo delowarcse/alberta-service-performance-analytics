@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://delowarcse.github.io/alberta-service-performance-analytics/
+    about: Getting started, the tutorial, the configuration reference and the FAQ.
+  - name: Report a security problem
+    url: https://github.com/delowarcse/alberta-service-performance-analytics/security/advisories/new
+    about: Please report vulnerabilities privately.
