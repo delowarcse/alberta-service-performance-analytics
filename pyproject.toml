@@ -56,6 +56,13 @@ Issues = "https://github.com/delowarcse/alberta-service-performance-analytics/is
 [tool.hatch.build.targets.wheel]
 packages = ["src/serviceperf"]
 
+# perf demo needs the demo config and the bundled sample when the package is
+# installed from PyPI rather than run from a clone.
+[tool.hatch.build.targets.wheel.force-include]
+"configs/demo.yaml" = "serviceperf/_demo/configs/demo.yaml"
+"configs/kpis.yaml" = "serviceperf/_demo/configs/kpis.yaml"
+"data/sample" = "serviceperf/_demo/data/sample"
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"
@@ -71,4 +78,4 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.coverage.run]
 source = ["serviceperf"]
-omit = ["src/serviceperf/cli.py", "src/serviceperf/__main__.py", "src/serviceperf/dashboard/*"]
+omit = ["src/serviceperf/__main__.py", "src/serviceperf/dashboard/*"]

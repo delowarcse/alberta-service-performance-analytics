@@ -22,6 +22,10 @@ htmlcov/
 data/raw/
 data/synthetic/
 outputs/
+perf-demo/
+# perf init writes these at the top level when trying the tool out
+/project.yaml
+/kpis.yaml
 site/
 *.duckdb
 *.duckdb.wal
