@@ -4,50 +4,15 @@ from pathlib import Path
 
 import duckdb
 import pytest
-import yaml
 
 from serviceperf import cli, opendata, pipeline, synth
-from tests.conftest import KPIS, project_dict
-
-
-def _write(tmp_path: Path, raw: dict) -> Path:
-    (tmp_path / "kpis.yaml").write_text(yaml.safe_dump(KPIS), encoding="utf-8")
-    path = tmp_path / "project.yaml"
-    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
-    return path
+from tests.conftest import everything_dict, project_dict, write_project
 
 
 @pytest.fixture
 def everything(tmp_path, synth_dir) -> Path:
     """The test project with a survey source, an impact and feedback themes."""
-    raw = project_dict(synth_dir)
-    raw["sources"].append(
-        {
-            "name": "survey",
-            "path": str(synth_dir / "survey.csv"),
-            "types": {"response_date": "date", "satisfaction": "int"},
-        }
-    )
-    raw["impact"] = [
-        {
-            "name": "Address lookup",
-            "kpi": "completion_rate",
-            "release_date": "2025-10-01",
-            "exclude_start": "2025-09-02",
-            "exclude_end": "2025-09-30",
-            "frequency": "day",
-            "before_after_days": 28,
-            "simulation": {"truth_file": str(synth_dir / "truth.json"), "runs": 10},
-        }
-    ]
-    raw["feedback"] = {
-        "source": "survey",
-        "text_column": "feedback_text",
-        "date_column": "response_date",
-        "group_column": "version",
-        "n_themes": 7,
-    }
-    return _write(tmp_path, raw)
+    return write_project(tmp_path, everything_dict(synth_dir))
 
 
 def _log(cfg_path: Path) -> list[dict]:
@@ -112,7 +77,7 @@ def test_quality_failures_stop_the_run(tmp_path, synth_dir, capsys):
     raw = project_dict(synth_dir)
     # Every device but tablets: tablets fail the check, within a 50% tolerance.
     raw["sources"][0]["checks"]["device"] = {"isin": ["mobile", "desktop"], "tolerance": 0.5}
-    path = _write(tmp_path, raw)
+    path = write_project(tmp_path, raw)
     assert cli.main(["validate", "--config", str(path)]) == 2  # nothing ingested yet
     assert "perf ingest" in capsys.readouterr().err
     assert cli.main(["ingest", "--config", str(path)]) == 0
@@ -123,7 +88,7 @@ def test_quality_failures_stop_the_run(tmp_path, synth_dir, capsys):
     assert not (tmp_path / "out" / "kpi_summary.json").exists()
 
     raw["sources"][0]["checks"]["device"]["tolerance"] = 0.0
-    path = _write(tmp_path, raw)
+    path = write_project(tmp_path, raw)
     assert cli.main(["run", "--config", str(path)]) == 1
     assert cli.main(["run", "--config", str(path), "--keep-going"]) == 1
     assert (tmp_path / "out" / "kpi_summary.json").exists()
@@ -172,6 +137,9 @@ def test_dashboard_starts_streamlit_with_the_config(project, monkeypatch):
     assert cmd[4].endswith(str(Path("serviceperf") / "dashboard" / "app.py"))
     assert cmd[cmd.index("--server.port") + 1] == "8600"
     assert "--server.headless" in cmd
+    assert cmd[cmd.index("--server.address") + 1] == "localhost"
+    assert "--browser.gatherUsageStats=false" in cmd
+    assert "--theme.dark.backgroundColor=#0b0b0b" in cmd
     assert cmd[-2:] == ["--config", str(project.resolve())]
 
     monkeypatch.setattr(cli.importlib.util, "find_spec", lambda name: None)

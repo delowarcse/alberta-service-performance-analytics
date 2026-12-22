@@ -118,6 +118,46 @@ def project_dict(data_dir: Path) -> dict:
     }
 
 
+def write_project(folder: Path, raw: dict) -> Path:
+    """Write a project config and the test KPI file into a folder; returns the config path."""
+    (folder / "kpis.yaml").write_text(yaml.safe_dump(KPIS), encoding="utf-8")
+    path = folder / "project.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    return path
+
+
+def everything_dict(synth_dir: Path) -> dict:
+    """The test project with a survey source, an impact and feedback themes."""
+    raw = project_dict(synth_dir)
+    raw["sources"].append(
+        {
+            "name": "survey",
+            "path": str(synth_dir / "survey.csv"),
+            "types": {"response_date": "date", "satisfaction": "int"},
+        }
+    )
+    raw["impact"] = [
+        {
+            "name": "Address lookup",
+            "kpi": "completion_rate",
+            "release_date": "2025-10-01",
+            "exclude_start": "2025-09-02",
+            "exclude_end": "2025-09-30",
+            "frequency": "day",
+            "before_after_days": 28,
+            "simulation": {"truth_file": str(synth_dir / "truth.json"), "runs": 10},
+        }
+    ]
+    raw["feedback"] = {
+        "source": "survey",
+        "text_column": "feedback_text",
+        "date_column": "response_date",
+        "group_column": "version",
+        "n_themes": 7,
+    }
+    return raw
+
+
 @pytest.fixture(scope="session")
 def synth_dir(tmp_path_factory) -> Path:
     out = tmp_path_factory.mktemp("synth")

@@ -1,0 +1,26 @@
+# Written from the dashboard palette by
+#   python -m serviceperf.dashboard.theme .streamlit/config.toml
+# so edit theme.py, not this file. perf dashboard passes the same values as flags.
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "system-ui, -apple-system, Segoe UI, sans-serif"
+
+[theme.light]
+primaryColor = "#257de0"
+backgroundColor = "#f9f9f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#191919"
+borderColor = "#e7e7e7"
+
+[theme.dark]
+primaryColor = "#338ced"
+backgroundColor = "#0b0b0b"
+secondaryBackgroundColor = "#191919"
+textColor = "#efefef"
+borderColor = "#303030"

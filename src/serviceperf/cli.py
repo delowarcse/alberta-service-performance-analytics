@@ -184,20 +184,28 @@ def _cmd_run(args) -> int:
 # --------------------------------------------------------------------------
 
 
-def dashboard(path: Path, port: int = 8501, headless: bool = False) -> int:
+def dashboard(
+    path: Path, port: int = 8501, headless: bool = False, address: str = "localhost"
+) -> int:
     if importlib.util.find_spec("streamlit") is None:
         raise RuntimeError("The dashboard needs Streamlit: pip install streamlit")
+    from serviceperf.dashboard.theme import cli_flags
+
     app = Path(__file__).parent / "dashboard" / "app.py"
     cmd = [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(port)]
+    # Only this machine can open it unless --address says otherwise: the data may
+    # not be public. The theme flags carry the palette and turn off usage statistics.
+    cmd += ["--server.address", address, *cli_flags()]
     if headless:
         cmd += ["--server.headless", "true"]
     cmd += ["--", "--config", str(Path(path).resolve())]
-    print(f"Starting the dashboard on http://localhost:{port} (Ctrl+C stops it)")
+    host = "localhost" if address in ("localhost", "127.0.0.1") else address
+    print(f"Starting the dashboard on http://{host}:{port} (Ctrl+C stops it)", flush=True)
     return subprocess.call(cmd)
 
 
 def _cmd_dashboard(args) -> int:
-    return dashboard(_config_path(args), args.port, args.headless)
+    return dashboard(_config_path(args), args.port, args.headless, args.address)
 
 
 def demo_root(target: Path) -> Path:
@@ -312,6 +320,11 @@ def build_parser() -> argparse.ArgumentParser:
     b = with_config("dashboard", "open the Streamlit dashboard", _cmd_dashboard)
     b.add_argument("--port", type=int, default=8501)
     b.add_argument("--headless", action="store_true", help="do not open a browser")
+    b.add_argument(
+        "--address",
+        default="localhost",
+        help="interface to serve on (default: localhost; 0.0.0.0 shares it on your network)",
+    )
 
     dl = sub.add_parser("download", help="fetch the public demo datasets in full")
     dl.add_argument("--dataset", action="append", help="dataset key (repeatable; default: all)")

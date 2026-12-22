@@ -1,0 +1,3 @@
+# Streamlit Community Cloud reads this file: it installs this package, with its
+# dependencies from pyproject.toml, so the hosted demo runs the code in this repository.
+.

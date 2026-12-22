@@ -507,7 +507,7 @@ def fmt_value(kpi: KPI, v) -> str:
     return f"{v:,.{d}f}"
 
 
-def _size(kpi: KPI, new: float, old: float) -> str | None:
+def change_size(kpi: KPI, new: float, old: float) -> str | None:
     """How big a change is: '0.6 points' for shares, '$0.16 (2.4%)' otherwise."""
     diff = abs(new - old)
     d = decimals(kpi)
@@ -524,7 +524,7 @@ def compare(kpi: KPI, new, old, ref_label: str) -> str | None:
     """'0.6 points higher than May 2026 (better)', or None if a value is missing."""
     if new is None or old is None or any(math.isnan(v) for v in (new, old)):
         return None
-    size = _size(kpi, new, old)
+    size = change_size(kpi, new, old)
     if size is None:
         return f"the same as {ref_label}"
     verdict = ""
