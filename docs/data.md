@@ -35,7 +35,7 @@ The provenance record then lists the files saved by hand. The repository commits
 
 ## Governance
 
-This project does not give legal advice. For a team in Alberta adapting it to non-public data, these are the questions to settle first, with the program's privacy and FOIP officers:
+This project does not give legal advice. For a team in Alberta adapting it to non-public data, these are the questions to settle first, with the program's access and privacy officers:
 
 - **Authority and purpose.** Public bodies collect and use personal information under the Protection of Privacy Act (POPA) and answer access requests under the Access to Information Act (ATIA), which in 2025 replaced the Freedom of Information and Protection of Privacy Act. Performance measurement should use the least identifying data that answers the question: aggregates where they suffice, de-identified records where they do not.
 - **A privacy impact assessment** where personal information is involved, before the data is loaded.

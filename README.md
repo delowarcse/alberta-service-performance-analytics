@@ -125,7 +125,7 @@ All three were downloaded on December 22, 2026. Contains information licensed un
 - **No personal information.** The 311 download requests eight columns: id, dates, status, channel, service, agency and community. Addresses, coordinates and free text are never fetched; the other sources are aggregate counts.
 - **Offline by default.** Every step runs locally. The dashboard serves on localhost only, with usage statistics off. Comments are masked for emails, phone numbers, postal codes and long numbers before they are shown.
 - **External AI is opt-in.** Theme naming with Claude runs only when configured, with a key, and sends only top terms and a few masked examples.
-- **Alberta context.** For non-public data, a team would settle authority, purpose and a privacy impact assessment with its privacy and FOIP officers under the Protection of Privacy Act and the Access to Information Act, keep identifiers out of the star schema, and never deploy such a project to a public host. This project gives no legal advice. See [Data, privacy and governance](docs/data.md).
+- **Alberta context.** For non-public data, a team would settle authority, purpose and a privacy impact assessment with its access and privacy officers under the Protection of Privacy Act and the Access to Information Act, keep identifiers out of the star schema, and never deploy such a project to a public host. This project gives no legal advice. See [Data, privacy and governance](docs/data.md).
 
 ## Limitations and next steps
 
