@@ -73,6 +73,9 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The tests share helpers through tests/conftest.py; plain `pytest` needs the
+# repository root on the path to import them, as `python -m pytest` would add it.
+pythonpath = ["."]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning"]
 
