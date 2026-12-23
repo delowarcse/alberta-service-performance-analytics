@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -27,7 +28,9 @@ def test_help_lists_every_command(capsys):
     out = capsys.readouterr().out
     for cmd in ("demo", "init", "run", "ingest", "validate", "kpis", "impact", "feedback",
                 "dashboard", "download", "synth"):  # fmt: skip
-        assert f"    {cmd} " in out
+        # Before Python 3.12, argparse puts the help of the longest command on
+        # the next line, so match the name at the start of a line, not the gap after it.
+        assert re.search(rf"^ {{4}}{cmd}(\s|$)", out, re.MULTILINE), cmd
 
 
 def test_run_does_every_step_and_logs_it(everything, capsys):
