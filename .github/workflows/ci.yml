@@ -64,3 +64,13 @@ jobs:
           python-version: "3.12"
       - run: pip install "mkdocs-material>=9.5"
       - run: mkdocs build --strict
+
+  docker:
+    # Build the image the README describes and run the demo inside it as its
+    # unprivileged user.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t serviceperf .
+      - run: docker run --rm serviceperf perf --version
+      - run: docker run --rm serviceperf perf demo --no-dashboard
