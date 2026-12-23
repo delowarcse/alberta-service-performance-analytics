@@ -1,0 +1,1136 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Performance measurement framework, KPI dashboard and release impact analysis for public services">
+      
+      
+      
+        <link rel="canonical" href="https://delowarcse.github.io/alberta-service-performance-analytics/methods/">
+      
+      
+        <link rel="prev" href="../data-model/">
+      
+      
+        <link rel="next" href="../results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Methods - alberta-service-performance-analytics</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#methods" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="alberta-service-performance-analytics" class="md-header__button md-logo" aria-label="alberta-service-performance-analytics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            alberta-service-performance-analytics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Methods
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/delowarcse/alberta-service-performance-analytics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    delowarcse/alberta-service-performance-analytics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="alberta-service-performance-analytics" class="md-nav__button md-logo" aria-label="alberta-service-performance-analytics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    alberta-service-performance-analytics
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/delowarcse/alberta-service-performance-analytics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    delowarcse/alberta-service-performance-analytics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-own-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use your own data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kpis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KPI dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#computing-a-kpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computing a KPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trend-seasonality-and-unusual-periods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trend, seasonality and unusual periods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release impact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback-themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback themes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data quality
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../powerbi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power BI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data, privacy and governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adoption plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#computing-a-kpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computing a KPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trend-seasonality-and-unusual-periods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trend, seasonality and unusual periods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release impact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback-themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback themes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data quality
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h1>
+<p>How each number is made, and the checks that show the methods work. Every figure on this page comes from running the code, with the command given.</p>
+<h2 id="computing-a-kpi">Computing a KPI<a class="headerlink" href="#computing-a-kpi" title="Permanent link">&para;</a></h2>
+<p><strong>Periods.</strong> Days, weeks (starting Monday), months, quarters and years follow the calendar; fiscal quarters and years start in the month set by <code>fiscal_year_start_month</code> (April by default). A row belongs to the period that contains its <code>date</code>.</p>
+<p><strong>Values.</strong> A KPI is either one aggregate SQL expression (<code>sum(requests)</code>, <code>median(days_to_close)</code>, <code>avg(satisfaction)</code>) or a ratio. A ratio sums its numerator and its denominator over the period and then divides, so a busy day weighs more than a quiet one; it never averages daily rates. Numerator and denominator may come from different facts, as in cost per completed renewal (monthly costs over completed sessions). A period with no rows counts as zero for a count and as unknown otherwise.</p>
+<p><strong>Samples.</strong> A source that is a random sample carries a weight, and measures multiply by it. The demo's 311 requests are a 5% simple random sample with <code>sample_weight</code> 20, so weighted counts estimate the real totals and shares are unbiased.</p>
+<p><strong>Complete, mature, reportable.</strong> A period is <em>complete</em> when the data covers all of it, and <em>mature</em> when <code>maturity_days</code> have passed between its end and the last date in the data. Only periods that are both, and have a value, are <em>reportable</em>: they get the headline status, and only they feed the trend, the seasonality and the anomaly flags. The share of 311 requests closed within 30 days therefore reports October 2026 at most, from data that runs to the end of November.</p>
+<p><strong>Breakdowns.</strong> The same computation runs for every member of each dimension listed in the KPI. For a ratio, the drill-down leaves out members with fewer than 30 cases in the denominator, whose rates are mostly noise, and says how many it left out.</p>
+<h2 id="trend-seasonality-and-unusual-periods">Trend, seasonality and unusual periods<a class="headerlink" href="#trend-seasonality-and-unusual-periods" title="Permanent link">&para;</a></h2>
+<p>These run on each KPI's reportable periods, in <code>metrics.analyse</code>.</p>
+<p><strong>Seasonality.</strong> STL (seasonal-trend decomposition using LOESS; Cleveland et al., 1990) splits the series into trend, seasonal and remainder parts, with a cycle of 12 months, 4 quarters, 52 weeks or 7 days. It needs two full cycles and one more period (25 months, 9 quarters). The pattern's strength is 1 minus the variance of the remainder over the variance of the seasonal part plus remainder (Wang, Smith and Hyndman, 2006): strong from 0.6, moderate from 0.3, weak below. Because STL finds some seasonal shape even in noise, the pattern is only reported when it passes the F-test for stable seasonality used in X-11 and X-13ARIMA-SEATS: a one-way analysis of variance of the detrended values by month (or quarter), at the 0.1% level.</p>
+<p><strong>Trend.</strong> A Theil-Sen slope, with its 95% interval, on the seasonally adjusted values, so that a summer peak is not read as a rise. The trend is called rising or falling when the Mann-Kendall test (Kendall's tau) rejects no trend at the 5% level, and flat otherwise. It is reported per year, in the KPI's units or as a percentage of its mean. At least 6 reportable periods are needed, with no more than 10% of the span missing.</p>
+<p><strong>Unusual periods.</strong> A period is flagged when its remainder, after trend and season, is more than 3.5 robust standard deviations from the median: a robust z-score using the median absolute deviation (Iglewicz and Hoaglin, 1993), so the outlier does not inflate the yardstick it is measured against. For ratios, each remainder is first scaled by the square root of the period's denominator, as in a Laney p' chart, so a quiet month is not flagged just for being noisier. An outlier pulls the seasonal estimate for its month towards itself, which would make the same month in other years look unusual (an echo). So the most extreme value is replaced by a robust STL fit and the decomposition refitted, one value at a time, until nothing is beyond the threshold, in the spirit of the extreme-value replacement in X-11. A series with fewer than two full cycles gets no flags rather than flagging every peak season. Yearly series compare each year with the median of up to two years either side.</p>
+<p><strong>How well this works.</strong> <code>scripts/check_methods.py</code> simulates 400 monthly series of 60 months (a trend, a yearly cycle and noise) for each check:</p>
+<div class="highlight"><pre><span></span><code>python scripts/check_methods.py
+400 simulated monthly series of 60 months per check (seed 2026)
+- false flags on clean series: 0.41% of periods
+- outlier of 4 standard deviations: flagged in 65.0% of series; an echo in another year in 2.2%
+- outlier of 6 standard deviations: flagged in 95.8% of series; an echo in another year in 1.5%
+- outlier of 8 standard deviations: flagged in 100.0% of series; an echo in another year in 1.0%
+- pure noise reported as seasonal: 1.5% with the F-test, 0.0% with a Kruskal-Wallis test at the same level
+- a yearly cycle of 0.5 SD reported as seasonal: 13.0% with the F-test, 1.5% with a Kruskal-Wallis test at the same level
+- a yearly cycle of 1 SD reported as seasonal: 66.5% with the F-test, 31.5% with a Kruskal-Wallis test at the same level
+</code></pre></div>
+<p>So a flag on a clean series is rare (about one period in 250), large outliers are found, and echoes are uncommon. The F-test reports a season in noise more often than its nominal 0.1%, but finds a real cycle of one noise standard deviation twice as often as the rank test, which is why it is used.</p>
+<h2 id="release-impact">Release impact<a class="headerlink" href="#release-impact" title="Permanent link">&para;</a></h2>
+<p><code>impact.py</code> estimates how much a release moved a ratio KPI, such as completed over started forms, three ways. Each gives a 95% confidence interval.</p>
+<p><strong>Before and after.</strong> The rate over the 56 days before the release against the 56 days after, leaving out any experiment window. The days are grouped into seven-day blocks, because one day's noise carries into the next, and the variance of each rate comes from the spread across blocks (the linearisation estimator for a ratio), with a t interval. It is easy to explain, but anything else that changed over those weeks, such as a trend or the season, is mixed into the answer.</p>
+<p><strong>Interrupted time series.</strong> Segmented regression on seven-day bins counted from the release, so no bin straddles it, over the 91 days either side (widened by any excluded days, so an experiment does not shorten the baseline):</p>
+<p>rate = b0 + b1 x time + b2 x after + b3 x time since release</p>
+<p>b2, the level change at the release, is the effect; b3, the change in slope, is reported too. Bins are weighted by their number of cases. Setting <code>frequency: day</code> fits daily values instead, with weekday terms and Newey-West standard errors.</p>
+<p><strong>A/B test.</strong> When part of the traffic saw the change first, at random, the two arms are compared directly: the difference in proportions with an unpooled standard error for the interval and a pooled one for the z-test. The output adds the relative lift; the smallest effect the test had 80% power to detect; and a sample ratio check, a chi-square test of the split against the planned share, which flags broken randomisation or logging when p &lt; 0.001.</p>
+<p><strong>Do the methods find a known effect?</strong> The synthetic ePermit service has a release on October 1, 2025 that raised the completion rate by exactly 6.0 points, after an A/B test in September. On the demo data:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Estimate</th>
+<th>95% interval</th>
+<th>Contains 6.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A/B test</td>
+<td>+6.1 points</td>
+<td>4.1 to 8.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Interrupted time series</td>
+<td>+8.0 points</td>
+<td>5.2 to 10.7</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Before and after</td>
+<td>+7.0 points</td>
+<td>5.7 to 8.3</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>One draw can be lucky, so the demo config also re-runs every method on 200 fresh datasets from the same generator, with the same true effect, and counts how often each interval contains it (<code>simulation</code> in the impact config):</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Coverage (nominal 95%)</th>
+<th>Bias (points)</th>
+<th>Mean interval width (points)</th>
+<th>RMSE (points)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A/B test</td>
+<td>96.5%</td>
+<td>-0.03</td>
+<td>3.91</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>Interrupted time series</td>
+<td>94.0%</td>
+<td>-0.01</td>
+<td>5.13</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>Before and after</td>
+<td>91.5%</td>
+<td>+0.19</td>
+<td>2.54</td>
+<td>0.70</td>
+</tr>
+</tbody>
+</table>
+<p>The A/B test and the time series are calibrated. Before and after has the narrowest interval but undercovers, because its estimate carries whatever else changed. The defaults were chosen this way: with <code>frequency: day</code>, the same 200 releases gave the time series 88.5% coverage, because daily errors are correlated and Newey-West corrects that too little in samples this small.</p>
+<p>Reproduce with <code>perf run --config configs/demo.yaml</code>; the numbers are in <code>outputs/demo/impact.json</code>.</p>
+<h2 id="feedback-themes">Feedback themes<a class="headerlink" href="#feedback-themes" title="Permanent link">&para;</a></h2>
+<p><code>feedback.py</code> groups free-text comments by the words they share, offline:</p>
+<ol>
+<li>Identical comments are counted once, so a few frequent phrasings such as "Easy" do not split into themes of their own. Every copy still gets the theme of its wording.</li>
+<li>Each distinct comment becomes a TF-IDF vector of its words and word pairs, without common English words.</li>
+<li>Average-linkage hierarchical clustering on cosine distance joins the most alike comments step by step into a tree. Cutting the tree gives the themes: <code>n_themes</code> of them, or with <code>auto</code>, the cut where the next join would bring together groups much less alike than any join before it.</li>
+<li>Each theme is labelled with the terms most over-represented in it and shown with the comments closest to its centre, after masking anything that looks like an email address, phone number, postal code or long number.</li>
+<li>Theme shares are compared across groups, such as the old and new form, with a chi-square test and a 95% interval for the change in each theme's share.</li>
+</ol>
+<p><strong>Does it find the right themes?</strong> The synthetic survey plants seven themes in 10,411 comments (636 distinct wordings). With <code>n_themes: 7</code>, the themes found agree with the planted ones with an adjusted Rand index of 0.970 (1 is perfect agreement, 0 what chance would give), homogeneity 0.946 and completeness 0.951, and each of the 7 planted themes is the main topic of one theme found. The share of comments about the address lookup fell from 17.2% on the old form to 5.3% on the new (-11.9 points, 95% CI -13.1 to -10.6), as planted.</p>
+<p><strong>How many themes?</strong> Agreement with the planted themes at each number of themes:</p>
+<table>
+<thead>
+<tr>
+<th>Themes</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adjusted Rand index</td>
+<td>0.716</td>
+<td>0.859</td>
+<td>0.895</td>
+<td>0.948</td>
+<td>0.970</td>
+<td>0.825</td>
+<td>0.822</td>
+<td>0.816</td>
+</tr>
+</tbody>
+</table>
+<p><code>auto</code> would have chosen 9, splitting two real themes. That is why the demo sets 7, and why <code>auto</code> is a starting point: read each theme's examples, then fix <code>n_themes</code>. Reproduce with <code>python scripts/findings.py outputs/demo</code>.</p>
+<p><strong>Limits.</strong> TF-IDF groups comments that share words, so comments describing the same problem in entirely different words can land in different themes, and a theme's label is its most typical words, not a summary.</p>
+<p><strong>Optional theme names from Claude.</strong> With <code>summarizer: anthropic</code> (and the <code>anthropic</code> extra installed and an API key set), each theme's masked examples and top terms, and nothing else, are sent to Claude to write a short name and a one-sentence summary. Results are cached in the output folder. If the call fails or no key is set, the term labels stay and the run continues. It is off by default.</p>
+<h2 id="data-quality">Data quality<a class="headerlink" href="#data-quality" title="Permanent link">&para;</a></h2>
+<p><code>quality.py</code> validates every source with pandera before any KPI is computed. Column checks and row rules each pass, warn (failures within the stated tolerance) or fail. Completeness is the share of non-missing values in every column, reported whether or not a check covers it, because a gap is not always a fault: the demo's survey comments are 45% complete because most people leave the box empty. Freshness compares each source's newest date with <code>as_of</code>. The worst status of any check is the source's status, and the worst source's is the run's.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Delowar Hossain. MIT licence.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

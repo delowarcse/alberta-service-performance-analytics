@@ -1,0 +1,1928 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Performance measurement framework, KPI dashboard and release impact analysis for public services">
+      
+      
+      
+        <link rel="canonical" href="https://delowarcse.github.io/alberta-service-performance-analytics/kpis/">
+      
+      
+        <link rel="prev" href="../framework/">
+      
+      
+        <link rel="next" href="../data-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>KPI dictionary - alberta-service-performance-analytics</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kpi-dictionary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="alberta-service-performance-analytics" class="md-header__button md-logo" aria-label="alberta-service-performance-analytics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            alberta-service-performance-analytics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              KPI dictionary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/delowarcse/alberta-service-performance-analytics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    delowarcse/alberta-service-performance-analytics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="alberta-service-performance-analytics" class="md-nav__button md-logo" aria-label="alberta-service-performance-analytics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    alberta-service-performance-analytics
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/delowarcse/alberta-service-performance-analytics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    delowarcse/alberta-service-performance-analytics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-own-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use your own data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KPI dictionary
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KPI dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#logic-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-service-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 service requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="311 service requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#311-service-requests_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 service requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-requests-closed-within-30-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 requests closed within 30 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#median-days-to-close-a-311-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Median days to close a 311 request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-311-requests-made-in-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of 311 requests made in the app
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-contact-centre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 contact centre
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="311 contact centre">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calls-offered-to-311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calls offered to 311
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-calls-answered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of calls answered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-calls-abandoned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of calls abandoned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#average-speed-of-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Average speed of answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alisalbertaca-website" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        alis.alberta.ca website
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="alis.alberta.ca website">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alisalbertaca-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        alis.alberta.ca sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-alisalbertaca-sessions-from-alberta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of alis.alberta.ca sessions from Alberta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pages-viewed-per-alisalbertaca-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages viewed per alis.alberta.ca session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#epermit-renewal-synthetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit renewal (synthetic)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ePermit renewal (synthetic)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epermit-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-completion-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit completion rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-form-errors-per-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit form errors per start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#median-minutes-to-complete-an-epermit-renewal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Median minutes to complete an ePermit renewal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-satisfaction-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit satisfaction score
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-cost-per-completed-renewal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit cost per completed renewal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../powerbi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power BI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data, privacy and governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adoption plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#logic-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-service-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 service requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="311 service requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#311-service-requests_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 service requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-requests-closed-within-30-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 requests closed within 30 days
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#median-days-to-close-a-311-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Median days to close a 311 request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-311-requests-made-in-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of 311 requests made in the app
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-contact-centre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        311 contact centre
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="311 contact centre">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calls-offered-to-311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calls offered to 311
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-calls-answered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of calls answered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-calls-abandoned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of calls abandoned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#average-speed-of-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Average speed of answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alisalbertaca-website" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        alis.alberta.ca website
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="alis.alberta.ca website">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alisalbertaca-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        alis.alberta.ca sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#share-of-alisalbertaca-sessions-from-alberta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Share of alis.alberta.ca sessions from Alberta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pages-viewed-per-alisalbertaca-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages viewed per alis.alberta.ca session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#epermit-renewal-synthetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit renewal (synthetic)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ePermit renewal (synthetic)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epermit-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-completion-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit completion rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-form-errors-per-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit form errors per start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#median-minutes-to-complete-an-epermit-renewal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Median minutes to complete an ePermit renewal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-satisfaction-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit satisfaction score
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epermit-cost-per-completed-renewal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ePermit cost per completed renewal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="kpi-dictionary">KPI dictionary<a class="headerlink" href="#kpi-dictionary" title="Permanent link">&para;</a></h1>
+<!-- Written by `perf docs --config configs/demo.yaml`. Edit the YAML, not this page. -->
+
+<p>Every KPI below is defined once, in <code>kpis.yaml</code>. The same definitions compute the numbers, build the dashboard and write this page. To change one, edit the file and run <code>perf docs --config configs/demo.yaml</code> again.</p>
+<h2 id="logic-model">Logic model<a class="headerlink" href="#logic-model" title="Permanent link">&para;</a></h2>
+<p>A logic model reads from what a service spends to what changes for the people it serves. Each KPI sits at one stage.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it covers</th>
+<th>KPIs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>What the service spends: staff, money, systems.</td>
+<td>ePermit cost per completed renewal</td>
+</tr>
+<tr>
+<td>Activities</td>
+<td>What the service does with them.</td>
+<td>ePermit form errors per start</td>
+</tr>
+<tr>
+<td>Outputs</td>
+<td>What it delivers: requests handled, calls answered, sessions.</td>
+<td>311 service requests; Calls offered to 311; alis.alberta.ca sessions; Pages viewed per alis.alberta.ca session; ePermit sessions</td>
+</tr>
+<tr>
+<td>Outcomes</td>
+<td>What changes for the people served: speed, success, satisfaction.</td>
+<td>311 requests closed within 30 days; Median days to close a 311 request; Share of 311 requests made in the app; Share of calls answered; Share of calls abandoned; Average speed of answer; Share of alis.alberta.ca sessions from Alberta; ePermit completion rate; Median minutes to complete an ePermit renewal; ePermit satisfaction score</td>
+</tr>
+</tbody>
+</table>
+<h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Group</th>
+<th>Stage</th>
+<th>Better when</th>
+<th>Target</th>
+<th>Reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>311 service requests</td>
+<td>311 service requests</td>
+<td>output</td>
+<td>neither</td>
+<td></td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>311 requests closed within 30 days</td>
+<td>311 service requests</td>
+<td>outcome</td>
+<td>higher</td>
+<td>90.0%</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Median days to close a 311 request</td>
+<td>311 service requests</td>
+<td>outcome</td>
+<td>lower</td>
+<td>3.0 days</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Share of 311 requests made in the app</td>
+<td>311 service requests</td>
+<td>outcome</td>
+<td>higher</td>
+<td>25.0%</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Calls offered to 311</td>
+<td>311 contact centre</td>
+<td>output</td>
+<td>neither</td>
+<td></td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Share of calls answered</td>
+<td>311 contact centre</td>
+<td>outcome</td>
+<td>higher</td>
+<td>90.0%</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Share of calls abandoned</td>
+<td>311 contact centre</td>
+<td>outcome</td>
+<td>lower</td>
+<td>5.0%</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Average speed of answer</td>
+<td>311 contact centre</td>
+<td>outcome</td>
+<td>lower</td>
+<td>60 seconds</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>alis.alberta.ca sessions</td>
+<td>alis.alberta.ca website</td>
+<td>output</td>
+<td>neither</td>
+<td></td>
+<td>by fiscal quarter</td>
+</tr>
+<tr>
+<td>Share of alis.alberta.ca sessions from Alberta</td>
+<td>alis.alberta.ca website</td>
+<td>outcome</td>
+<td>neither</td>
+<td></td>
+<td>by fiscal quarter</td>
+</tr>
+<tr>
+<td>Pages viewed per alis.alberta.ca session</td>
+<td>alis.alberta.ca website</td>
+<td>output</td>
+<td>neither</td>
+<td></td>
+<td>by fiscal quarter</td>
+</tr>
+<tr>
+<td>ePermit sessions</td>
+<td>ePermit renewal (synthetic)</td>
+<td>output</td>
+<td>neither</td>
+<td></td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>ePermit completion rate</td>
+<td>ePermit renewal (synthetic)</td>
+<td>outcome</td>
+<td>higher</td>
+<td>65.0%</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>ePermit form errors per start</td>
+<td>ePermit renewal (synthetic)</td>
+<td>activity</td>
+<td>lower</td>
+<td>0.30</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>Median minutes to complete an ePermit renewal</td>
+<td>ePermit renewal (synthetic)</td>
+<td>outcome</td>
+<td>lower</td>
+<td>5.0 minutes</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>ePermit satisfaction score</td>
+<td>ePermit renewal (synthetic)</td>
+<td>outcome</td>
+<td>higher</td>
+<td>4.00</td>
+<td>monthly</td>
+</tr>
+<tr>
+<td>ePermit cost per completed renewal</td>
+<td>ePermit renewal (synthetic)</td>
+<td>input</td>
+<td>lower</td>
+<td>$8.00</td>
+<td>monthly</td>
+</tr>
+</tbody>
+</table>
+<h2 id="311-service-requests">311 service requests<a class="headerlink" href="#311-service-requests" title="Permanent link">&para;</a></h2>
+<h3 id="311-service-requests_1">311 service requests<a class="headerlink" href="#311-service-requests_1" title="Permanent link">&para;</a></h3>
+<p><em>How many times residents asked the City to fix, check or explain something through 311.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>requests_311</code></li>
+<li><strong>Definition:</strong> Service requests made to Calgary 311 in the period, by any channel, including duplicates.</li>
+<li><strong>Formula:</strong> count of service requests by requested date</li>
+<li><strong>Computed as:</strong> <code>sum(requests)</code> over <code>requests_311</code></li>
+<li><strong>Unit:</strong> count</li>
+<li><strong>Better when:</strong> neither</li>
+<li><strong>Target:</strong> none</li>
+<li><strong>Logic model stage:</strong> output</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> channel, agency, service, community</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)</li>
+<li><strong>Owner:</strong> 311 service owner</li>
+<li><strong>Reporting:</strong> Monthly; quarterly in the performance report</li>
+</ul>
+<h3 id="311-requests-closed-within-30-days">311 requests closed within 30 days<a class="headerlink" href="#311-requests-closed-within-30-days" title="Permanent link">&para;</a></h3>
+<p><em>Of the problems residents reported, how many the City resolved within a month.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>requests_closed_30d</code></li>
+<li><strong>Definition:</strong> Share of non-duplicate requests opened in the period that were closed within 30 days of being opened. Requests still open count as not closed.</li>
+<li><strong>Formula:</strong> requests closed within 30 days / requests opened (duplicates excluded)</li>
+<li><strong>Computed as:</strong> numerator <code>sum(closed_within_30_days)</code> over <code>requests_311</code>; denominator <code>sum(requests)</code> over <code>requests_311</code> (both, where <code>duplicates = 0</code>)</li>
+<li><strong>Unit:</strong> percent</li>
+<li><strong>Better when:</strong> higher</li>
+<li><strong>Target:</strong> 90.0% (near target within 2.0 points)</li>
+<li><strong>Target note:</strong> Illustrative service standard, not an official City target.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Provisional:</strong> until 30 days after a period ends</li>
+<li><strong>Breakdowns:</strong> agency, service, channel</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)</li>
+<li><strong>Owner:</strong> 311 service owner</li>
+<li><strong>Reporting:</strong> Monthly, once a month has had 30 days to close</li>
+</ul>
+<h3 id="median-days-to-close-a-311-request">Median days to close a 311 request<a class="headerlink" href="#median-days-to-close-a-311-request" title="Permanent link">&para;</a></h3>
+<p><em>How long a typical request takes to be resolved; half take less time and half take more.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>median_days_to_close</code></li>
+<li><strong>Definition:</strong> Median number of days from request to closure, for non-duplicate requests opened in the period that have closed.</li>
+<li><strong>Formula:</strong> median(closed date - requested date), closed requests only</li>
+<li><strong>Computed as:</strong> <code>median(days_to_close)</code> over <code>requests_311</code>, where <code>duplicates = 0 AND days_to_close IS NOT NULL</code></li>
+<li><strong>Unit:</strong> days</li>
+<li><strong>Better when:</strong> lower</li>
+<li><strong>Target:</strong> 3.0 days (near target within 0.5 days)</li>
+<li><strong>Target note:</strong> Illustrative service standard, not an official City target.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Provisional:</strong> until 60 days after a period ends</li>
+<li><strong>Breakdowns:</strong> agency, service</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)</li>
+<li><strong>Owner:</strong> 311 service owner</li>
+<li><strong>Reporting:</strong> Monthly, once a month has had 60 days, so slow cases are counted</li>
+</ul>
+<h3 id="share-of-311-requests-made-in-the-app">Share of 311 requests made in the app<a class="headerlink" href="#share-of-311-requests-made-in-the-app" title="Permanent link">&para;</a></h3>
+<p><em>How many residents chose the self-service app over calling or other channels.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>app_share</code></li>
+<li><strong>Definition:</strong> Share of all 311 requests in the period whose source is the 311 mobile app.</li>
+<li><strong>Formula:</strong> requests with source App / all requests</li>
+<li><strong>Computed as:</strong> numerator <code>sum(app_requests)</code> over <code>requests_311</code>; denominator <code>sum(requests)</code> over <code>requests_311</code></li>
+<li><strong>Unit:</strong> percent</li>
+<li><strong>Better when:</strong> higher</li>
+<li><strong>Target:</strong> 25.0% (near target within 2.0 points)</li>
+<li><strong>Target note:</strong> Illustrative digital channel goal, not an official City target.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> agency, service</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Service Requests (data.calgary.ca, iahh-g8bj)</li>
+<li><strong>Owner:</strong> Digital channel lead</li>
+<li><strong>Reporting:</strong> Monthly</li>
+</ul>
+<h2 id="311-contact-centre">311 contact centre<a class="headerlink" href="#311-contact-centre" title="Permanent link">&para;</a></h2>
+<h3 id="calls-offered-to-311">Calls offered to 311<a class="headerlink" href="#calls-offered-to-311" title="Permanent link">&para;</a></h3>
+<p><em>How many people phoned the City for help.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>calls_offered</code></li>
+<li><strong>Definition:</strong> Inbound calls that reached the 311 line or the City general line (403-268-CITY) in the period. Outbound callbacks are excluded.</li>
+<li><strong>Formula:</strong> sum of calls offered, inbound queues</li>
+<li><strong>Computed as:</strong> <code>sum(offered)</code> over <code>calls_311</code>, where <code>direction = 'inbound'</code></li>
+<li><strong>Unit:</strong> count</li>
+<li><strong>Better when:</strong> neither</li>
+<li><strong>Target:</strong> none</li>
+<li><strong>Logic model stage:</strong> output</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> queue</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)</li>
+<li><strong>Owner:</strong> Contact centre manager</li>
+<li><strong>Reporting:</strong> Monthly; daily for staffing</li>
+</ul>
+<h3 id="share-of-calls-answered">Share of calls answered<a class="headerlink" href="#share-of-calls-answered" title="Permanent link">&para;</a></h3>
+<p><em>Of the people who phoned, how many got through to a person.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>answer_rate</code></li>
+<li><strong>Definition:</strong> Inbound calls answered by an agent as a share of inbound calls offered.</li>
+<li><strong>Formula:</strong> calls answered / calls offered, inbound queues</li>
+<li><strong>Computed as:</strong> numerator <code>sum(answered)</code> over <code>calls_311</code>; denominator <code>sum(offered)</code> over <code>calls_311</code> (both, where <code>direction = 'inbound'</code>)</li>
+<li><strong>Unit:</strong> percent</li>
+<li><strong>Better when:</strong> higher</li>
+<li><strong>Target:</strong> 90.0% (near target within 2.0 points)</li>
+<li><strong>Target note:</strong> Illustrative service standard, not an official City target.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> queue</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)</li>
+<li><strong>Owner:</strong> Contact centre manager</li>
+<li><strong>Reporting:</strong> Monthly; daily for staffing</li>
+</ul>
+<h3 id="share-of-calls-abandoned">Share of calls abandoned<a class="headerlink" href="#share-of-calls-abandoned" title="Permanent link">&para;</a></h3>
+<p><em>How many callers gave up before anyone answered.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>abandon_rate</code></li>
+<li><strong>Definition:</strong> Inbound calls where the caller hung up while waiting, as a share of inbound calls offered.</li>
+<li><strong>Formula:</strong> calls abandoned / calls offered, inbound queues</li>
+<li><strong>Computed as:</strong> numerator <code>sum(abandoned)</code> over <code>calls_311</code>; denominator <code>sum(offered)</code> over <code>calls_311</code> (both, where <code>direction = 'inbound'</code>)</li>
+<li><strong>Unit:</strong> percent</li>
+<li><strong>Better when:</strong> lower</li>
+<li><strong>Target:</strong> 5.0% (near target within 1.0 points)</li>
+<li><strong>Target note:</strong> Illustrative service standard, not an official City target.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> queue</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)</li>
+<li><strong>Owner:</strong> Contact centre manager</li>
+<li><strong>Reporting:</strong> Monthly; daily for staffing</li>
+</ul>
+<h3 id="average-speed-of-answer">Average speed of answer<a class="headerlink" href="#average-speed-of-answer" title="Permanent link">&para;</a></h3>
+<p><em>How long a caller who got through typically waited.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>average_speed_of_answer</code></li>
+<li><strong>Definition:</strong> Average time an answered inbound caller waited before an agent picked up.</li>
+<li><strong>Formula:</strong> total answer delay / calls answered, inbound queues</li>
+<li><strong>Computed as:</strong> numerator <code>sum(answer_wait_seconds)</code> over <code>calls_311</code>; denominator <code>sum(answered)</code> over <code>calls_311</code> (both, where <code>direction = 'inbound'</code>)</li>
+<li><strong>Unit:</strong> seconds</li>
+<li><strong>Better when:</strong> lower</li>
+<li><strong>Target:</strong> 60 seconds (near target within 10 seconds)</li>
+<li><strong>Target note:</strong> Illustrative service standard, not an official City target.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> queue</li>
+<li><strong>Data source:</strong> City of Calgary, 311 Call Center Daily Statistics (data.calgary.ca, rz7i-fryz)</li>
+<li><strong>Owner:</strong> Contact centre manager</li>
+<li><strong>Reporting:</strong> Monthly; daily for staffing</li>
+</ul>
+<h2 id="alisalbertaca-website">alis.alberta.ca website<a class="headerlink" href="#alisalbertaca-website" title="Permanent link">&para;</a></h2>
+<h3 id="alisalbertaca-sessions">alis.alberta.ca sessions<a class="headerlink" href="#alisalbertaca-sessions" title="Permanent link">&para;</a></h3>
+<p><em>How many visits the province's career information site received.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>alis_sessions</code></li>
+<li><strong>Definition:</strong> Web sessions on alis.alberta.ca, the Government of Alberta career, learning and employment site, in the fiscal quarter.</li>
+<li><strong>Formula:</strong> sum of sessions</li>
+<li><strong>Computed as:</strong> <code>sum(sessions)</code> over <code>alis_traffic</code></li>
+<li><strong>Unit:</strong> count</li>
+<li><strong>Better when:</strong> neither</li>
+<li><strong>Target:</strong> none</li>
+<li><strong>Logic model stage:</strong> output</li>
+<li><strong>Period:</strong> by fiscal quarter (the fiscal year starts in April)</li>
+<li><strong>Data source:</strong> Government of Alberta, alis.alberta.ca Web Traffic (open.alberta.ca)</li>
+<li><strong>Owner:</strong> Digital channel lead</li>
+<li><strong>Reporting:</strong> Quarterly, as published</li>
+</ul>
+<h3 id="share-of-alisalbertaca-sessions-from-alberta">Share of alis.alberta.ca sessions from Alberta<a class="headerlink" href="#share-of-alisalbertaca-sessions-from-alberta" title="Permanent link">&para;</a></h3>
+<p><em>How much of the site's traffic comes from the Albertans it is built for.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>alis_alberta_share</code></li>
+<li><strong>Definition:</strong> Sessions located in Calgary, Edmonton or the rest of Alberta, as a share of all sessions.</li>
+<li><strong>Formula:</strong> (Calgary + Edmonton + rest of Alberta sessions) / sessions</li>
+<li><strong>Computed as:</strong> numerator <code>sum(alberta_sessions)</code> over <code>alis_traffic</code>; denominator <code>sum(sessions)</code> over <code>alis_traffic</code></li>
+<li><strong>Unit:</strong> percent</li>
+<li><strong>Better when:</strong> neither</li>
+<li><strong>Target:</strong> none</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> by fiscal quarter (the fiscal year starts in April)</li>
+<li><strong>Data source:</strong> Government of Alberta, alis.alberta.ca Web Traffic (open.alberta.ca)</li>
+<li><strong>Owner:</strong> Digital channel lead</li>
+<li><strong>Reporting:</strong> Quarterly, as published</li>
+</ul>
+<h3 id="pages-viewed-per-alisalbertaca-session">Pages viewed per alis.alberta.ca session<a class="headerlink" href="#pages-viewed-per-alisalbertaca-session" title="Permanent link">&para;</a></h3>
+<p><em>How many pages a typical visitor looks at.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>alis_pages_per_session</code></li>
+<li><strong>Definition:</strong> Page views divided by sessions.</li>
+<li><strong>Formula:</strong> page views / sessions</li>
+<li><strong>Computed as:</strong> numerator <code>sum(pageviews)</code> over <code>alis_traffic</code>; denominator <code>sum(sessions)</code> over <code>alis_traffic</code></li>
+<li><strong>Unit:</strong> ratio</li>
+<li><strong>Better when:</strong> neither</li>
+<li><strong>Target:</strong> none</li>
+<li><strong>Logic model stage:</strong> output</li>
+<li><strong>Period:</strong> by fiscal quarter (the fiscal year starts in April)</li>
+<li><strong>Data source:</strong> Government of Alberta, alis.alberta.ca Web Traffic (open.alberta.ca)</li>
+<li><strong>Owner:</strong> Digital channel lead</li>
+<li><strong>Reporting:</strong> Quarterly, as published</li>
+</ul>
+<h2 id="epermit-renewal-synthetic">ePermit renewal (synthetic)<a class="headerlink" href="#epermit-renewal-synthetic" title="Permanent link">&para;</a></h2>
+<h3 id="epermit-sessions">ePermit sessions<a class="headerlink" href="#epermit-sessions" title="Permanent link">&para;</a></h3>
+<p><em>How many visits the online service received.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>epermit_sessions</code></li>
+<li><strong>Definition:</strong> Visits to the online renewal service.</li>
+<li><strong>Formula:</strong> count of sessions</li>
+<li><strong>Computed as:</strong> <code>count(*)</code> over <code>epermit_sessions</code></li>
+<li><strong>Unit:</strong> count</li>
+<li><strong>Better when:</strong> neither</li>
+<li><strong>Target:</strong> none</li>
+<li><strong>Logic model stage:</strong> output</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> device, traffic_source</li>
+<li><strong>Data source:</strong> Synthetic event log (perf synth), fictional service</li>
+<li><strong>Owner:</strong> Product owner, ePermit</li>
+<li><strong>Reporting:</strong> Monthly; daily after a release</li>
+</ul>
+<h3 id="epermit-completion-rate">ePermit completion rate<a class="headerlink" href="#epermit-completion-rate" title="Permanent link">&para;</a></h3>
+<p><em>Of the people who began the online form, how many finished it.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>epermit_completion_rate</code></li>
+<li><strong>Definition:</strong> Sessions that submitted the renewal form, as a share of sessions that started it.</li>
+<li><strong>Formula:</strong> forms submitted / forms started</li>
+<li><strong>Computed as:</strong> numerator <code>sum(completed)</code> over <code>epermit_sessions</code>; denominator <code>sum(started)</code> over <code>epermit_sessions</code></li>
+<li><strong>Unit:</strong> percent</li>
+<li><strong>Better when:</strong> higher</li>
+<li><strong>Target:</strong> 65.0% (near target within 2.0 points)</li>
+<li><strong>Target note:</strong> Illustrative target for a fictional service.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> device, traffic_source, user_type, version</li>
+<li><strong>Data source:</strong> Synthetic event log (perf synth), fictional service</li>
+<li><strong>Owner:</strong> Product owner, ePermit</li>
+<li><strong>Reporting:</strong> Monthly; daily after a release</li>
+</ul>
+<h3 id="epermit-form-errors-per-start">ePermit form errors per start<a class="headerlink" href="#epermit-form-errors-per-start" title="Permanent link">&para;</a></h3>
+<p><em>How often the form stopped people with an error message.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>epermit_errors_per_start</code></li>
+<li><strong>Definition:</strong> Validation errors shown to users, per form started.</li>
+<li><strong>Formula:</strong> errors shown / forms started</li>
+<li><strong>Computed as:</strong> numerator <code>sum(errors)</code> over <code>epermit_sessions</code>; denominator <code>sum(started)</code> over <code>epermit_sessions</code></li>
+<li><strong>Unit:</strong> ratio</li>
+<li><strong>Better when:</strong> lower</li>
+<li><strong>Target:</strong> 0.30 (near target within 0.03)</li>
+<li><strong>Target note:</strong> Illustrative target for a fictional service.</li>
+<li><strong>Logic model stage:</strong> activity</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> device, version</li>
+<li><strong>Data source:</strong> Synthetic event log (perf synth), fictional service</li>
+<li><strong>Owner:</strong> Product owner, ePermit</li>
+<li><strong>Reporting:</strong> Monthly; daily after a release</li>
+</ul>
+<h3 id="median-minutes-to-complete-an-epermit-renewal">Median minutes to complete an ePermit renewal<a class="headerlink" href="#median-minutes-to-complete-an-epermit-renewal" title="Permanent link">&para;</a></h3>
+<p><em>How much of a person's time a typical renewal takes.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>epermit_minutes_to_complete</code></li>
+<li><strong>Definition:</strong> Median session length, in minutes, of sessions that submitted the form.</li>
+<li><strong>Formula:</strong> median(session duration) for completed sessions / 60</li>
+<li><strong>Computed as:</strong> <code>median(duration_seconds) / 60</code> over <code>epermit_sessions</code>, where <code>completed = 1</code></li>
+<li><strong>Unit:</strong> minutes</li>
+<li><strong>Better when:</strong> lower</li>
+<li><strong>Target:</strong> 5.0 minutes (near target within 0.5 minutes)</li>
+<li><strong>Target note:</strong> Illustrative target for a fictional service.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> device</li>
+<li><strong>Data source:</strong> Synthetic event log (perf synth), fictional service</li>
+<li><strong>Owner:</strong> Product owner, ePermit</li>
+<li><strong>Reporting:</strong> Monthly</li>
+</ul>
+<h3 id="epermit-satisfaction-score">ePermit satisfaction score<a class="headerlink" href="#epermit-satisfaction-score" title="Permanent link">&para;</a></h3>
+<p><em>How satisfied the people who answered the exit survey were, out of 5.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>epermit_satisfaction</code></li>
+<li><strong>Definition:</strong> Mean rating, from 1 (very dissatisfied) to 5 (very satisfied), on the exit survey.</li>
+<li><strong>Formula:</strong> mean of satisfaction ratings</li>
+<li><strong>Computed as:</strong> <code>avg(satisfaction)</code> over <code>epermit_survey</code></li>
+<li><strong>Unit:</strong> score</li>
+<li><strong>Better when:</strong> higher</li>
+<li><strong>Target:</strong> 4.00 (near target within 0.10)</li>
+<li><strong>Target note:</strong> Illustrative target for a fictional service.</li>
+<li><strong>Logic model stage:</strong> outcome</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Breakdowns:</strong> version</li>
+<li><strong>Data source:</strong> Synthetic exit survey (perf synth), fictional service</li>
+<li><strong>Owner:</strong> Product owner, ePermit</li>
+<li><strong>Reporting:</strong> Monthly</li>
+</ul>
+<h3 id="epermit-cost-per-completed-renewal">ePermit cost per completed renewal<a class="headerlink" href="#epermit-cost-per-completed-renewal" title="Permanent link">&para;</a></h3>
+<p><em>What each finished online renewal costs to deliver.</em></p>
+<ul>
+<li><strong>ID:</strong> <code>epermit_cost_per_completion</code></li>
+<li><strong>Definition:</strong> Monthly operating cost of the service divided by renewals completed online in the month.</li>
+<li><strong>Formula:</strong> operating cost / forms submitted</li>
+<li><strong>Computed as:</strong> numerator <code>sum(operating_cost)</code> over <code>epermit_costs</code>; denominator <code>sum(completed)</code> over <code>epermit_sessions</code></li>
+<li><strong>Unit:</strong> currency</li>
+<li><strong>Better when:</strong> lower</li>
+<li><strong>Target:</strong> $8.00 (near target within $0.50)</li>
+<li><strong>Target note:</strong> Illustrative target for a fictional service.</li>
+<li><strong>Logic model stage:</strong> input</li>
+<li><strong>Period:</strong> monthly</li>
+<li><strong>Data source:</strong> Synthetic cost and event data (perf synth), fictional service</li>
+<li><strong>Owner:</strong> Finance business partner</li>
+<li><strong>Reporting:</strong> Monthly</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Delowar Hossain. MIT licence.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

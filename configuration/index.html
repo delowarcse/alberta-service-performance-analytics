@@ -1,0 +1,1558 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Performance measurement framework, KPI dashboard and release impact analysis for public services">
+      
+      
+      
+        <link rel="canonical" href="https://delowarcse.github.io/alberta-service-performance-analytics/configuration/">
+      
+      
+        <link rel="prev" href="../tutorial-own-data/">
+      
+      
+        <link rel="next" href="../framework/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Configuration - alberta-service-performance-analytics</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="alberta-service-performance-analytics" class="md-header__button md-logo" aria-label="alberta-service-performance-analytics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            alberta-service-performance-analytics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/delowarcse/alberta-service-performance-analytics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    delowarcse/alberta-service-performance-analytics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="alberta-service-performance-analytics" class="md-nav__button md-logo" aria-label="alberta-service-performance-analytics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    alberta-service-performance-analytics
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/delowarcse/alberta-service-performance-analytics" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    delowarcse/alberta-service-performance-analytics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-own-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use your own data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project config
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Project config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#facts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kpi-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KPI file
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kpis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KPI dictionary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../powerbi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power BI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data, privacy and governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adoption plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project config
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Project config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#facts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kpi-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KPI file
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
+<p>A project is two YAML files: the <strong>project config</strong>, which names the data, the checks it must pass, the star schema built from it and any analyses, and the <strong>KPI file</strong>, which defines every KPI. <code>perf init</code> writes both; <code>configs/demo.yaml</code> and <code>configs/kpis.yaml</code> are a complete worked example.</p>
+<p>Relative paths start from the folder of the file they are in. Unknown settings are errors, so a misspelling is caught rather than ignored. Names of sources, facts, dimensions, measures and KPIs use lower case letters, digits and underscores, starting with a letter.</p>
+<h2 id="project-config">Project config<a class="headerlink" href="#project-config" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Required</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td>yes</td>
+<td></td>
+<td>The project's name, shown on the dashboard</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td></td>
+<td></td>
+<td>One or two sentences about what is measured</td>
+</tr>
+<tr>
+<td><code>output_dir</code></td>
+<td>yes</td>
+<td></td>
+<td>Where every output goes</td>
+</tr>
+<tr>
+<td><code>kpi_file</code></td>
+<td>yes</td>
+<td></td>
+<td>The KPI file</td>
+</tr>
+<tr>
+<td><code>as_of</code></td>
+<td></td>
+<td>today</td>
+<td>The date freshness and "not in future" checks are judged against. Set it to the download date to get the same answer whenever the project runs</td>
+</tr>
+<tr>
+<td><code>fiscal_year_start_month</code></td>
+<td></td>
+<td>4</td>
+<td>First month of the fiscal year (4 is April, as for the Government of Alberta)</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td>yes</td>
+<td></td>
+<td>The data files, below</td>
+</tr>
+<tr>
+<td><code>facts</code></td>
+<td>yes</td>
+<td></td>
+<td>The star schema, below</td>
+</tr>
+<tr>
+<td><code>impact</code></td>
+<td></td>
+<td>none</td>
+<td>Releases to evaluate, below</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td></td>
+<td>none</td>
+<td>Free-text comments to group into themes, below</td>
+</tr>
+<tr>
+<td><code>export.formats</code></td>
+<td></td>
+<td><code>[parquet, csv]</code></td>
+<td>Formats of the Power BI export</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td></td>
+<td>42</td>
+<td>Seed for anything random, such as sampling comments</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h3>
+<p>Each entry of <code>sources</code> is one table.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+<td>The source's name</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td></td>
+<td>A CSV, TSV, Parquet or Excel file, or a DuckDB or SQLite database</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td></td>
+<td>What the source holds, shown in the quality report</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td></td>
+<td>For a database: the table to read</td>
+</tr>
+<tr>
+<td><code>sheet</code></td>
+<td>first sheet</td>
+<td>For an Excel file: the sheet to read</td>
+</tr>
+<tr>
+<td><code>rename</code></td>
+<td></td>
+<td>Map of original column name to new name, applied first</td>
+</tr>
+<tr>
+<td><code>types</code></td>
+<td></td>
+<td>Map of column to <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>date</code> or <code>datetime</code>. Declare every date and number column in a CSV or Excel file, which are read as text otherwise</td>
+</tr>
+<tr>
+<td><code>date_formats</code></td>
+<td></td>
+<td>Map of column to a <code>strptime</code> format for dates stored as text in another layout, such as <code>"%d/%m/%Y"</code></td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td></td>
+<td>A SQL condition; rows that fail it are not loaded</td>
+</tr>
+<tr>
+<td><code>checks</code></td>
+<td></td>
+<td>Column checks, below</td>
+</tr>
+<tr>
+<td><code>rules</code></td>
+<td></td>
+<td>Row rules, below</td>
+</tr>
+<tr>
+<td><code>freshness</code></td>
+<td></td>
+<td>How recent the newest record must be, below</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Column checks.</strong> <code>checks</code> maps a column name to any of:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Default</th>
+<th>Fails a row when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nullable</code></td>
+<td>true</td>
+<td>false and the value is missing</td>
+</tr>
+<tr>
+<td><code>unique</code></td>
+<td>false</td>
+<td>true and the value appears more than once</td>
+</tr>
+<tr>
+<td><code>isin</code></td>
+<td></td>
+<td>the value is not in the list</td>
+</tr>
+<tr>
+<td><code>min</code>, <code>max</code></td>
+<td></td>
+<td>the value is below or above the limit (a number or a date)</td>
+</tr>
+<tr>
+<td><code>regex</code></td>
+<td></td>
+<td>the value does not match the pattern</td>
+</tr>
+<tr>
+<td><code>not_before</code></td>
+<td></td>
+<td>the date is before the date in the named column (a request closed before it was made)</td>
+</tr>
+<tr>
+<td><code>not_in_future</code></td>
+<td>false</td>
+<td>true and the date is after <code>as_of</code></td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>0</td>
+<td>(not a check) the share of rows, from 0 to 1, allowed to fail before the check fails</td>
+</tr>
+</tbody>
+</table>
+<p>A check passes when no row fails, is <strong>within tolerance</strong> (a warning) when the share of failing rows is at most <code>tolerance</code>, and fails otherwise. Real administrative data is rarely perfect: a tolerance records that a known defect has been accepted, and the report still counts it.</p>
+<p><strong>Row rules.</strong> Each entry of <code>rules</code> is a condition every row should meet, in SQL over the source's columns:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">rules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">answered and abandoned within offered</span>
+<span class="w">    </span><span class="nt">sql</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">calls_answered + calls_abandoned &lt;= calls_offered</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Answered plus abandoned calls do not exceed calls offered</span>
+<span class="w">    </span><span class="nt">tolerance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span>
+</code></pre></div>
+<p>A row where the condition cannot be evaluated because a value is missing does not count as failing: completeness is reported separately, for every column.</p>
+<p><strong>Freshness.</strong> <code>freshness: {date_column: requested_date, max_age_days: 45}</code> fails the source when its newest date is more than 45 days before <code>as_of</code>.</p>
+<h3 id="facts">Facts<a class="headerlink" href="#facts" title="Permanent link">&para;</a></h3>
+<p>Each entry of <code>facts</code> becomes a fact table in the star schema. <a href="../data-model/">Data model</a> shows the demo's.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+<td>The fact's name; the table is <code>fact_&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td></td>
+<td>The source it is built from, one row per source row</td>
+</tr>
+<tr>
+<td><code>description</code>, <code>grain</code></td>
+<td></td>
+<td>What it holds and what one row is, for the docs</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td></td>
+<td>The date column that places each row in a period</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td><code>day</code></td>
+<td>The length of time one row covers. A table of quarterly totals dated by quarter start sets <code>quarter</code> or <code>fiscal_quarter</code>, so the last quarter counts as complete and no KPI asks for a finer frequency</td>
+</tr>
+<tr>
+<td><code>dimensions</code></td>
+<td></td>
+<td>Map of dimension name to source column. Each becomes a <code>dim_&lt;name&gt;</code> table, shared by every fact that uses the same name</td>
+</tr>
+<tr>
+<td><code>measures</code></td>
+<td></td>
+<td>Map of measure name to a SQL expression over one source row, such as <code>sample_weight * CASE WHEN source = 'App' THEN 1 ELSE 0 END</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact">Impact<a class="headerlink" href="#impact" title="Permanent link">&para;</a></h3>
+<p>Each entry of <code>impact</code> is a release to evaluate. The KPI must be a ratio, such as completed forms over started forms. <a href="../methods/">Methods</a> explains each method.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>description</code></td>
+<td></td>
+<td>Shown on the dashboard</td>
+</tr>
+<tr>
+<td><code>kpi</code></td>
+<td></td>
+<td>The KPI the release was meant to move</td>
+</tr>
+<tr>
+<td><code>release_date</code></td>
+<td></td>
+<td>The first day everyone had the change</td>
+</tr>
+<tr>
+<td><code>exclude_start</code>, <code>exclude_end</code></td>
+<td></td>
+<td>Days left out of the before and after comparison and the time series, such as an experiment that exposed only part of the traffic</td>
+</tr>
+<tr>
+<td><code>frequency</code></td>
+<td><code>week</code></td>
+<td><code>week</code> sums days into seven-day bins counted from the release; <code>day</code> fits daily values with Newey-West errors</td>
+</tr>
+<tr>
+<td><code>its_window_days</code></td>
+<td>91</td>
+<td>Days either side of the release used by the time series model (at least 42; null for every day available)</td>
+</tr>
+<tr>
+<td><code>day_of_week_effects</code></td>
+<td>true</td>
+<td>Weekday terms in the daily model</td>
+</tr>
+<tr>
+<td><code>before_after_days</code></td>
+<td>56</td>
+<td>Days either side compared by before and after</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>0.05</td>
+<td>1 minus the confidence level</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td>0.8</td>
+<td>Power for the smallest detectable effect of the A/B test</td>
+</tr>
+<tr>
+<td><code>minimum_detectable_effect</code></td>
+<td></td>
+<td>Optional: the smallest effect that matters, for the power statement</td>
+</tr>
+<tr>
+<td><code>experiment</code></td>
+<td></td>
+<td>An A/B test, below</td>
+</tr>
+<tr>
+<td><code>true_effect</code></td>
+<td></td>
+<td>Synthetic data only: the effect built into the data</td>
+</tr>
+<tr>
+<td><code>simulation</code></td>
+<td></td>
+<td>Synthetic data only: re-run every method on fresh draws, below</td>
+</tr>
+</tbody>
+</table>
+<p><code>experiment</code> has <code>arm_column</code> (a dimension of the KPI's fact), <code>control</code> and <code>treatment</code> (the arm values), <code>start</code> and <code>end</code>, and <code>treatment_share</code> (default 0.5), the planned share of traffic in the treatment arm, for the sample ratio check. <code>simulation</code> has <code>truth_file</code> (the <code>truth.json</code> that <code>perf synth</code> writes), <code>runs</code> (default 200, at least 10) and <code>seed</code> (default 1000).</p>
+<h3 id="feedback">Feedback<a class="headerlink" href="#feedback" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td></td>
+<td>The source holding the comments</td>
+</tr>
+<tr>
+<td><code>text_column</code>, <code>date_column</code></td>
+<td></td>
+<td>The comment and its date</td>
+</tr>
+<tr>
+<td><code>group_column</code></td>
+<td></td>
+<td>Optional: compare theme shares across this column, such as the version of a form</td>
+</tr>
+<tr>
+<td><code>id_column</code></td>
+<td></td>
+<td>Optional: identifies each comment; needed only for <code>truth</code></td>
+</tr>
+<tr>
+<td><code>n_themes</code></td>
+<td><code>auto</code></td>
+<td>How many themes, or <code>auto</code> to cut the tree where it has its largest gap</td>
+</tr>
+<tr>
+<td><code>min_themes</code>, <code>max_themes</code></td>
+<td>3, 10</td>
+<td>The range <code>auto</code> chooses from</td>
+</tr>
+<tr>
+<td><code>max_distinct</code></td>
+<td>3000</td>
+<td>The most distinct comments clustered; the rest join the theme they are closest to</td>
+</tr>
+<tr>
+<td><code>examples</code></td>
+<td>5</td>
+<td>Example comments shown per theme</td>
+</tr>
+<tr>
+<td><code>summarizer</code></td>
+<td><code>none</code></td>
+<td><code>anthropic</code> to have Claude name and describe each theme. Off by default; see <a href="../data/">Data, privacy and governance</a></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>claude-opus-5-5</code></td>
+<td>The Claude model, when <code>summarizer</code> is <code>anthropic</code></td>
+</tr>
+<tr>
+<td><code>truth</code>, <code>truth_id_column</code></td>
+<td></td>
+<td>Synthetic data only: a file with the true theme of each comment</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kpi-file">KPI file<a class="headerlink" href="#kpi-file" title="Permanent link">&para;</a></h2>
+<p>The file holds one list, <code>kpis</code>. Every KPI has these settings; the generated <a href="../kpis/">KPI dictionary</a> shows them for the demo.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>Short name used in outputs and links</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>group</code></td>
+<td>yes</td>
+<td>Display name, and the group it is shown under</td>
+</tr>
+<tr>
+<td><code>fact</code></td>
+<td>yes</td>
+<td>The fact it is computed from</td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td>one of these two</td>
+<td>One aggregate SQL expression over the fact, such as <code>sum(requests)</code>, <code>count(*)</code> or <code>median(days_to_close)</code></td>
+</tr>
+<tr>
+<td><code>numerator</code>, <code>denominator</code></td>
+<td></td>
+<td>A ratio: each has an <code>expression</code>, and optionally its own <code>fact</code> and <code>where</code>. Both are summed over the period before dividing</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td></td>
+<td>A SQL condition applied before aggregating (to both parts of a ratio on the KPI's fact)</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>yes</td>
+<td><code>count</code>, <code>percent</code> (store shares as 0 to 1), <code>ratio</code>, <code>days</code>, <code>hours</code>, <code>minutes</code>, <code>seconds</code>, <code>currency</code> or <code>score</code></td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td></td>
+<td><code>higher_is_better</code>, <code>lower_is_better</code> or <code>neutral</code> (default)</td>
+</tr>
+<tr>
+<td><code>frequency</code></td>
+<td></td>
+<td><code>day</code>, <code>week</code>, <code>month</code> (default), <code>quarter</code>, <code>year</code>, <code>fiscal_quarter</code> or <code>fiscal_year</code></td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td></td>
+<td>The value to meet, in the KPI's unit</td>
+</tr>
+<tr>
+<td><code>target_tolerance</code></td>
+<td></td>
+<td>How far short of the target counts as "near target" (default 0)</td>
+</tr>
+<tr>
+<td><code>target_note</code></td>
+<td></td>
+<td>Where the target comes from. Say so when it is illustrative</td>
+</tr>
+<tr>
+<td><code>maturity_days</code></td>
+<td></td>
+<td>Periods younger than this, counted from the period's end to the last date in the data, are provisional. The share of requests closed within 30 days cannot be known until 30 days have passed</td>
+</tr>
+<tr>
+<td><code>dimensions</code></td>
+<td></td>
+<td>The breakdowns offered in the dashboard's drill-down</td>
+</tr>
+<tr>
+<td><code>decimals</code></td>
+<td></td>
+<td>Decimal places shown (default by unit)</td>
+</tr>
+<tr>
+<td><code>logic_model</code></td>
+<td></td>
+<td><code>input</code>, <code>activity</code>, <code>output</code> (default) or <code>outcome</code></td>
+</tr>
+<tr>
+<td><code>definition</code>, <code>formula</code>, <code>plain_language</code></td>
+<td>yes</td>
+<td>What it measures, precisely and in everyday words</td>
+</tr>
+<tr>
+<td><code>data_source</code>, <code>owner</code></td>
+<td>yes</td>
+<td>Where the data comes from and who answers for the KPI</td>
+</tr>
+<tr>
+<td><code>reporting</code></td>
+<td></td>
+<td>How often and where it is reported</td>
+</tr>
+</tbody>
+</table>
+<p>Expressions may use the fact's measures, its dimensions and the date attributes of <code>dim_date</code> (such as <code>year</code>, <code>month</code>, <code>day_of_week</code> and <code>fiscal_year</code>).</p>
+<p><strong>Status against target.</strong> With <code>higher_is_better</code>, a value at or above the target has <strong>met</strong> it; within <code>target_tolerance</code> below, it is <strong>near</strong>; further below, <strong>not met</strong>. <code>lower_is_better</code> is the mirror image. A <code>neutral</code> KPI with a target has met it when it is within the tolerance either side. Without a target the status is <strong>no target</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Delowar Hossain. MIT licence.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
